@@ -1,9 +1,13 @@
 const express = require("express");
+const fs = require("fs");
 const path = require("path");
 const app = express();
 
 // serving css and js files which are static files
 app.use(express.static("public"));
+
+// for getting form data as json object
+app.use(express.urlencoded({ extended: false }));
 
 app.get("/", function (req, res) {
   const htmlFilePath = path.join(__dirname, "views", "index.html");
@@ -23,6 +27,15 @@ app.get("/about", function (req, res) {
 app.get("/recommend", function (req, res) {
   const htmlFilePath = path.join(__dirname, "views", "recommend.html");
   res.sendFile(htmlFilePath);
+});
+
+app.post("/recommend", function (req, res) {
+  const restaurant = req.body;
+  const filePath = path.join(__dirname, "data", "restaurants.json");
+  const fileData = JSON.parse(fs.readFileSync(filePath));
+  fileData.push(restaurant);
+  fs.writeFileSync(filePath, JSON.stringify(fileData));
+  res.redirect("/confirm");
 });
 
 app.get("/confirm", function (req, res) {
