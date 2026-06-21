@@ -5,6 +5,7 @@ const app = express();
 
 // setting up dynamic templates - templating engine
 // change .html files to .ejs filename extension
+// <%= something %> is ejs syntax for ejs in ejs or html files and creating dynamic content
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
@@ -21,7 +22,13 @@ app.get("/", function (req, res) {
 });
 
 app.get("/restaurants", function (req, res) {
-  res.render("restaurants");
+  const restaurant = req.body;
+  const filePath = path.join(__dirname, "data", "restaurants.json");
+  const fileData = JSON.parse(fs.readFileSync(filePath));
+  res.render("restaurants", {
+    numberOfRestaurants: fileData.length,
+    storedRestaurants: fileData,
+  });
 });
 
 app.get("/about", function (req, res) {
