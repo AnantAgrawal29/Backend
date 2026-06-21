@@ -5,7 +5,14 @@ const app = express();
 
 // setting up dynamic templates - templating engine
 // change .html files to .ejs filename extension
-// <%= something %> is ejs syntax for ejs in ejs or html files and creating dynamic content
+
+// <%= something %> is ejs syntax for ejs in ejs or html files and creating dynamic content. = is used for escaping content for user data or raw data
+
+// <% something  { %> is for loops and condition statements
+// <% } %> for ending conditional or iteration block
+
+// <%- something %> is used for injecting ejs template, - is used to unescape or unhash any content provided inside this syntax
+
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
