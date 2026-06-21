@@ -3,30 +3,33 @@ const fs = require("fs");
 const path = require("path");
 const app = express();
 
+// setting up dynamic templates - templating engine
+// change .html files to .ejs filename extension
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
 // serving css and js files which are static files
+// public - styles for css codes
+// public - scripts for js codes
 app.use(express.static("public"));
 
 // for getting form data as json object
 app.use(express.urlencoded({ extended: false }));
 
 app.get("/", function (req, res) {
-  const htmlFilePath = path.join(__dirname, "views", "index.html");
-  res.sendFile(htmlFilePath);
+  res.render("index"); // omit file extension
 });
 
 app.get("/restaurants", function (req, res) {
-  const htmlFilePath = path.join(__dirname, "views", "restaurants.html");
-  res.sendFile(htmlFilePath);
+  res.render("restaurants");
 });
 
 app.get("/about", function (req, res) {
-  const htmlFilePath = path.join(__dirname, "views", "about.html");
-  res.sendFile(htmlFilePath);
+  res.render("about");
 });
 
 app.get("/recommend", function (req, res) {
-  const htmlFilePath = path.join(__dirname, "views", "recommend.html");
-  res.sendFile(htmlFilePath);
+  res.render("recommend");
 });
 
 app.post("/recommend", function (req, res) {
@@ -39,8 +42,7 @@ app.post("/recommend", function (req, res) {
 });
 
 app.get("/confirm", function (req, res) {
-  const htmlFilePath = path.join(__dirname, "views", "confirm.html");
-  res.sendFile(htmlFilePath);
+  res.render("confirm");
 });
 
 app.listen(3000);
