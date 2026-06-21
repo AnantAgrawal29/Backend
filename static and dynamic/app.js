@@ -2,6 +2,9 @@ const express = require("express");
 const path = require("path");
 const app = express();
 
+// serving css and js files which are static files
+app.use(express.static("public"));
+
 app.get("/", function (req, res) {
   const htmlFilePath = path.join(__dirname, "views", "index.html");
   res.sendFile(htmlFilePath);
