@@ -1,17 +1,9 @@
-// npm install uuid
-const uuid = require("uuid");
-
-const fs = require("fs");
-const path = require("path");
-
-const {
-  storeRestaurants,
-  getStoredRestaurants,
-} = require("./util/restaurant-data");
-
 // npm install express
 const express = require("express");
+const path = require("path");
 const app = express();
+const defaultRoutes = require("./routes/default");
+const restaurantRoutes = require("./routes/restaurants");
 
 // setting up dynamic templates - templating engine
 // change .html files to .ejs filename extension
@@ -36,50 +28,9 @@ app.use(express.static("public"));
 // for getting form data as json object
 app.use(express.urlencoded({ extended: false }));
 
-app.get("/", function (req, res) {
-  res.render("index"); // omit file extension
-});
-
-app.get("/restaurants", function (req, res) {
-  const restaurant = req.body;
-  const restaurants = getStoredRestaurants();
-  res.render("restaurants", {
-    numberOfRestaurants: restaurants.length,
-    storedRestaurants: restaurants,
-  });
-});
-
-app.get("/restaurants/:id", function (req, res) {
-  const restaurantId = req.params.id;
-  const restaurants = getStoredRestaurants();
-  for (const restaurant of restaurants) {
-    if (restaurant.id === restaurantId) {
-      return res.render("restaurant-detail", { restaurant });
-    }
-  }
-  res.status(404).render("404");
-});
-
-app.get("/about", function (req, res) {
-  res.render("about");
-});
-
-app.get("/recommend", function (req, res) {
-  res.render("recommend");
-});
-
-app.post("/recommend", function (req, res) {
-  const restaurant = req.body;
-  restaurant.id = uuid.v4();
-  const restaurants = getStoredRestaurants();
-  restaurants.push(restaurant);
-  storeRestaurants(restaurants);
-  res.redirect("/confirm");
-});
-
-app.get("/confirm", function (req, res) {
-  res.render("confirm");
-});
+// middleware for all incoming routes in different files
+app.use("/", defaultRoutes);
+app.use("/", restaurantRoutes);
 
 app.use((req, res) => res.status(404).render("404"));
 
