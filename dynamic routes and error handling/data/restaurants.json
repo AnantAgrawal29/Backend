@@ -1,1 +1,18 @@
-[{"name":"NewItaliano","address":"Italy","cuisine":"Italian","website":"https://newitaliano.com","description":"Best italian restaurant"}]
+[
+  {
+    "id": "r1",
+    "name": "New Italiano",
+    "address": "Italy",
+    "cuisine": "Italian",
+    "website": "https://newitaliano.com",
+    "description": "Best italian restaurant"
+  },
+  {
+    "name": "Chicken Mania",
+    "address": "India, Meena Bazaar",
+    "cuisine": "Indian",
+    "website": "https://chickenmania.com",
+    "description": "Best chicken food",
+    "id": "cba60f7a-61a2-43a5-b23b-d0cf5daf816c"
+  }
+]
