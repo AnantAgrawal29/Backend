@@ -1,10 +1,16 @@
-const express = require("express");
-
 // npm install uuid
 const uuid = require("uuid");
 
 const fs = require("fs");
 const path = require("path");
+
+const {
+  storeRestaurants,
+  getStoredRestaurants,
+} = require("./util/restaurant-data");
+
+// npm install express
+const express = require("express");
 const app = express();
 
 // setting up dynamic templates - templating engine
@@ -20,6 +26,8 @@ const app = express();
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
+// Middle Wares
+
 // serving css and js files which are static files
 // public - styles for css codes
 // public - scripts for js codes
@@ -34,26 +42,22 @@ app.get("/", function (req, res) {
 
 app.get("/restaurants", function (req, res) {
   const restaurant = req.body;
-  const filePath = path.join(__dirname, "data", "restaurants.json");
-  const fileData = JSON.parse(fs.readFileSync(filePath));
+  const restaurants = getStoredRestaurants();
   res.render("restaurants", {
-    numberOfRestaurants: fileData.length,
-    storedRestaurants: fileData,
+    numberOfRestaurants: restaurants.length,
+    storedRestaurants: restaurants,
   });
 });
 
 app.get("/restaurants/:id", function (req, res) {
   const restaurantId = req.params.id;
-  const filePath = path.join(__dirname, "data", "restaurants.json");
-
-  const fileData = fs.readFileSync(filePath);
-  const storedRestaurants = JSON.parse(fileData);
-
-  for (const restaurant of storedRestaurants) {
+  const restaurants = getStoredRestaurants();
+  for (const restaurant of restaurants) {
     if (restaurant.id === restaurantId) {
       return res.render("restaurant-detail", { restaurant });
     }
   }
+  res.status(404).render("404");
 });
 
 app.get("/about", function (req, res) {
@@ -67,16 +71,21 @@ app.get("/recommend", function (req, res) {
 app.post("/recommend", function (req, res) {
   const restaurant = req.body;
   restaurant.id = uuid.v4();
-
-  const filePath = path.join(__dirname, "data", "restaurants.json");
-  const fileData = JSON.parse(fs.readFileSync(filePath));
-  fileData.push(restaurant);
-  fs.writeFileSync(filePath, JSON.stringify(fileData));
+  const restaurants = getStoredRestaurants();
+  restaurants.push(restaurant);
+  storeRestaurants(restaurants);
   res.redirect("/confirm");
 });
 
 app.get("/confirm", function (req, res) {
   res.render("confirm");
+});
+
+app.use((req, res) => res.status(404).render("404"));
+
+// error handling function
+app.use(function (error, req, res, next) {
+  res.status(500).render("500");
 });
 
 app.listen(3000);
