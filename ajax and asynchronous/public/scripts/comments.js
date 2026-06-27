@@ -1,5 +1,3 @@
-const { response } = require("express");
-
 const loadCommentBtn = document.getElementById("load-comments-btn");
 const commentsSection = document.getElementById("comments");
 const commentsFormElement = document.querySelector("#comments-form form");
