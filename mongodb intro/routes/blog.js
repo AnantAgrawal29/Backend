@@ -39,7 +39,7 @@ router.get("/posts/:id", async function (req, res) {
   const id = db.getId(req.params.id);
   const post = await db.getDb().collection("posts").findOne({ _id: id });
 
-  if (!post || !id) return res.status(404).render("404");
+  if (!post) return res.status(404).render("404");
 
   post.humanReadableDate = new Date(post.date).toLocaleDateString("en-GB", {
     weekday: "long",
@@ -54,7 +54,7 @@ router.get("/posts/:id", async function (req, res) {
 router.get("/posts/:id/edit", async function (req, res) {
   const id = db.getId(req.params.id);
   const post = await db.getDb().collection("posts").findOne({ _id: id });
-  if (!post || !id) return res.status(404).render("404");
+  if (!post) return res.status(404).render("404");
   res.render("update-post", { post });
 });
 
