@@ -1,0 +1,20 @@
+{
+  "name": "ajax-and-asynchronous",
+  "version": "1.0.0",
+  "description": "ajax calls",
+  "license": "MIT",
+  "author": "Anant Agrawal",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js"
+  },
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "mongodb": "^7.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
