@@ -25,8 +25,9 @@ const storageConfig = multer.diskStorage({
 const upload = multer({ storage: storageConfig }); // or if you dont want custom storage config you can use { dest: 'folder_name or folder_path'}
 const router = express.Router();
 
-router.get('/', function (req, res) {
-  res.render('profiles');
+router.get('/', async function (req, res) {
+  const users = await db.getDb().collection('users').find().toArray();
+  res.render('profiles', { users });
 });
 
 router.get('/new-user', function (req, res) {
