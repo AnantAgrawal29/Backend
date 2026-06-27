@@ -1,3 +1,5 @@
+const { response } = require("express");
+
 const loadCommentBtn = document.getElementById("load-comments-btn");
 const commentsSection = document.getElementById("comments");
 const commentsFormElement = document.querySelector("#comments-form form");
@@ -19,15 +21,31 @@ function createCommentsList(comments) {
   return commentsListElement;
 }
 
-loadCommentBtn.addEventListener("click", async function (e) {
-  const response = await fetch(
-    `/posts/${loadCommentBtn.dataset.postid}/comments`,
-  );
-  const data = await response.json();
-  const commentsListElement = createCommentsList(data);
-  commentsSection.innerHTML = "";
-  commentsSection.appendChild(commentsListElement);
-});
+async function fetchComments() {
+  try {
+    const response = await fetch(
+      `/posts/${loadCommentBtn.dataset.postid}/comments`,
+    );
+
+    if (!response.ok) {
+      alert("Fetching comments failed!");
+      return;
+    }
+
+    const data = await response.json();
+
+    if (data && data.length != 0) {
+      const commentsListElement = createCommentsList(data);
+      commentsSection.innerHTML = "";
+      commentsSection.appendChild(commentsListElement);
+    } else {
+      commentsSection.firstElementChild.textContent =
+        "We could not find any comments!";
+    }
+  } catch (err) {
+    alert("Getting comments failed");
+  }
+}
 
 commentsFormElement.addEventListener("submit", async function (e) {
   e.preventDefault();
@@ -43,11 +61,24 @@ commentsFormElement.addEventListener("submit", async function (e) {
     text: commentText,
   };
 
-  await fetch(`/posts/${postId}/comments`, {
-    method: "POST",
-    body: JSON.stringify(comment),
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
+  // if fetch fails
+  try {
+    const response = await fetch(`/posts/${postId}/comments`, {
+      method: "POST",
+      body: JSON.stringify(comment),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    // if resposnse fails
+    if (!response.ok) {
+      alert("Could not send comment!");
+      return;
+    }
+    fetchComments();
+  } catch (error) {
+    alert("Could not send request - maybe try again later!");
+  }
 });
+
+loadCommentBtn.addEventListener("click", fetchComments);
