@@ -22,7 +22,15 @@ router.get("/signup", function (req, res) {
 });
 
 router.get("/login", function (req, res) {
-  res.render("login");
+  let sessionInputData = req.session.inputData;
+  if (!sessionInputData)
+    sessionInputData = {
+      hasError: false,
+      email: "",
+      password: "",
+    };
+  req.session.inputData = null;
+  res.render("login", { inputData: sessionInputData });
 });
 
 router.post("/signup", async function (req, res) {
@@ -54,11 +62,24 @@ router.post("/signup", async function (req, res) {
     });
     return;
   }
+
   const existingUser = await db
     .getDb()
     .collection("users")
     .findOne({ email: enteredEmail });
-  if (existingUser) return res.redirect("/signup");
+  if (existingUser) {
+    req.session.inputData = {
+      hasError: true,
+      message: "User exists already!",
+      email: enteredEmail,
+      confirmEmail,
+      password: enteredPassword,
+    };
+    req.session.save(function () {
+      res.redirect("/signup");
+    });
+    return;
+  }
 
   const hashedPassword = await bcrypt.hash(enteredPassword, 12);
   const userData = {
@@ -78,23 +99,54 @@ router.post("/login", async function (req, res) {
     .collection("users")
     .findOne({ email: enteredEmail });
 
-  if (!userData) return res.redirect("/login");
+  if (!userData) {
+    req.session.inputData = {
+      hasError: true,
+      message: "Could not log you in - please check your credentials!",
+      email: enteredEmail,
+      password: enteredPassword,
+    };
+    req.session.save(function () {
+      res.redirect("/login");
+    });
+    return;
+  }
   const passwordsAreEqual = await bcrypt.compare(
     enteredPassword,
     userData.password,
   );
 
-  if (!passwordsAreEqual) return res.redirect("/login");
+  if (!passwordsAreEqual) {
+    req.session.inputData = {
+      hasError: true,
+      message: "Could not log you in - please check your credentials!",
+      email: enteredEmail,
+      password: enteredPassword,
+    };
+    req.session.save(function () {
+      res.redirect("/login");
+    });
+    return;
+  }
 
-  req.session.user = { id: userData._id.toString(), email: userData.email };
+  req.session.user = {
+    id: userData._id.toString(),
+    email: userData.email,
+    isAdmin: userData.isAdmin,
+  };
   req.session.isAuthenticated = true;
   req.session.save(function () {
-    res.redirect("/admin");
+    res.redirect("/profile");
   });
 });
 
-router.get("/admin", function (req, res) {
+router.get("/admin", async function (req, res) {
   if (!req.session.isAuthenticated) return res.status(401).render("401");
+  const user = await db
+    .getDb()
+    .collection("users")
+    .findOne({ _id: ObjectId.createFromHexString(req.session.user.id) });
+  if (!user || !user.isAdmin) return res.status(403).render("403");
   res.render("admin");
 });
 

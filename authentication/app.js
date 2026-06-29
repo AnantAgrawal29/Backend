@@ -8,6 +8,7 @@ const MongoDBStore = require("connect-mongodb-session")(session);
 
 const db = require("./data/database");
 const demoRoutes = require("./routes/demo");
+const { ObjectId } = require("mongodb");
 
 const app = express();
 // creating location of our mongodb database
@@ -37,6 +38,25 @@ app.use(
     // }
   }),
 );
+
+app.use(async function (req, res, next) {
+  const user = req.session.user;
+  const isAuth = req.session.isAuthenticated;
+
+  if (!user || !isAuth) return next(); // next function tells express to move to next middleware function
+
+  const userDoc = await db
+    .getDb()
+    .collection("users")
+    .findOne({ _id: ObjectId.createFromHexString(user.id) });
+  const isAdmin = userDoc.isAdmin;
+
+  res.locals.isAuth = isAuth; // stores data for a single request response cycle stored in response
+  res.locals.isAdmin = isAdmin; // autmatically passed to all the ejs templates where you can use locals object
+  // check views/includes/header.ejs
+
+  next();
+});
 app.use(demoRoutes);
 
 app.use(function (error, req, res, next) {
