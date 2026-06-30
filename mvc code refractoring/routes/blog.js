@@ -1,6 +1,7 @@
 const express = require("express");
 const mongodb = require("mongodb");
 const db = require("../data/database");
+const { guardRoute } = require("../middlewares/auth-protection");
 
 // blog model
 const Post = require("../models/post");
@@ -19,11 +20,17 @@ const ObjectId = mongodb.ObjectId;
 const router = express.Router();
 
 router.get("/", getHome);
+
+router.use(guardRoute);
+
 router.get("/admin", getAdmin);
+
 router.get("/posts/:id/edit", getPost);
 
 router.post("/posts", createPost);
+
 router.post("/posts/:id/edit", updatePost);
+
 router.post("/posts/:id/delete", deletePost);
 
 module.exports = router;

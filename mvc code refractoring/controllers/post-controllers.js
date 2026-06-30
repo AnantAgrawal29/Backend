@@ -11,10 +11,6 @@ function getHome(req, res) {
 }
 
 async function getAdmin(req, res) {
-  if (!res.locals.isAuth) {
-    return res.status(401).render("401");
-  }
-
   const posts = await Post.fetchAll();
   const inputData = getSessionErrorData(req, {
     title: "",
@@ -27,8 +23,14 @@ async function getAdmin(req, res) {
   });
 }
 
-async function getPost(req, res) {
-  const post = new Post(null, null, req.params.id);
+async function getPost(req, res, next) {
+  let post;
+  try {
+    post = new Post(null, null, req.params.id);
+  } catch (err) {
+    next(err);
+    return;
+  }
   await post.fetch();
 
   if (!post.title || !post.content) {

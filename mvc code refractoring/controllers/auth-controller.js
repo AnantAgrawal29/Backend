@@ -6,6 +6,10 @@ const {
 const bcrypt = require("bcryptjs");
 const User = require("../models/user");
 
+function get401(req, res) {
+  res.status(401).render("401");
+}
+
 function getSignup(req, res) {
   const inputData = getSessionErrorData(req, {
     email: "",
@@ -151,4 +155,5 @@ module.exports = {
   signup,
   login,
   logout,
+  get401,
 };
