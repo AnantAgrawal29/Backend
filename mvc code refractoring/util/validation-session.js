@@ -1,10 +1,9 @@
-function getSessionErrorData(req, title, content) {
+function getSessionErrorData(req, data) {
   let sessionInputData = req.session.inputData;
   if (!sessionInputData) {
     sessionInputData = {
       hasError: false,
-      title,
-      content,
+      ...data,
     };
   }
   req.session.inputData = null;

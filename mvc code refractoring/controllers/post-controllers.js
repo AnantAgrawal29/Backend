@@ -16,7 +16,10 @@ async function getAdmin(req, res) {
   }
 
   const posts = await Post.fetchAll();
-  const inputData = getSessionErrorData(req, "", "");
+  const inputData = getSessionErrorData(req, {
+    title: "",
+    content: "",
+  });
 
   res.render("admin", {
     posts,
@@ -32,7 +35,10 @@ async function getPost(req, res) {
     return res.render("404"); // 404.ejs is missing at this point - it will be added later!
   }
 
-  const inputData = getSessionErrorData(req, post.title, post.content);
+  const inputData = getSessionErrorData(req, {
+    title: post.title,
+    content: post.content,
+  });
 
   res.render("single-post", {
     post,
