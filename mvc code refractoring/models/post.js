@@ -7,6 +7,22 @@ class Post {
     if (id) this.id = new ObjectId(id); // may be undefined
   }
 
+  static async fetchAll() {
+    const result = await db.getDb().collection("posts").find().toArray();
+    return result;
+  }
+
+  async fetch() {
+    if (!this.id) return;
+    const result = await db
+      .getDb()
+      .collection("posts")
+      .findOne({ _id: this.id });
+
+    this.title = result.title;
+    this.content = result.content;
+  }
+
   async save() {
     let result;
     if (this.id) {
