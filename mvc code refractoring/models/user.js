@@ -1,7 +1,7 @@
 const db = require("../data/database");
 const { ObjectId } = require("mongodb");
 
-class Auth {
+class User {
   constructor(email, password, confirmEmail) {
     this.email = email;
     this.password = password;
@@ -25,4 +25,4 @@ class Auth {
   }
 }
 
-module.exports = Auth;
+module.exports = User;

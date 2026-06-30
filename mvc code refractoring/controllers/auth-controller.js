@@ -4,7 +4,7 @@ const {
 } = require("../util/validation-session");
 
 const bcrypt = require("bcryptjs");
-const Auth = require("../models/auth");
+const User = require("../models/user");
 
 function getSignup(req, res) {
   const inputData = getSessionErrorData(req, {
@@ -58,7 +58,7 @@ async function signup(req, res) {
     return;
   }
 
-  const existingUser = await Auth.fetch(enteredEmail);
+  const existingUser = await User.fetch(enteredEmail);
 
   if (existingUser) {
     flashErrorsToSession(
@@ -78,7 +78,7 @@ async function signup(req, res) {
 
   const hashedPassword = await bcrypt.hash(enteredPassword, 12);
 
-  const user = new Auth(enteredEmail, hashedPassword);
+  const user = new User(enteredEmail, hashedPassword);
   user.save();
 
   res.redirect("/login");
@@ -89,7 +89,7 @@ async function login(req, res) {
   const enteredEmail = userData.email;
   const enteredPassword = userData.password;
 
-  const existingUser = await Auth.fetch(enteredEmail);
+  const existingUser = await User.fetch(enteredEmail);
 
   if (!existingUser) {
     flashErrorsToSession(
