@@ -9,6 +9,8 @@ const blogRoutes = require("./routes/blog");
 const authRoutes = require("./routes/auth");
 
 const authMiddleware = require("./middlewares/auth-middleware");
+const { addCsrfToken } = require("./middlewares/csrf-token");
+
 const app = express();
 const sessionStore = createSessionStore(session);
 
@@ -21,6 +23,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(session(createSessionConfig(sessionStore)));
 app.use(csrf());
 
+app.use(addCsrfToken);
 app.use(authMiddleware);
 
 app.use(blogRoutes);
