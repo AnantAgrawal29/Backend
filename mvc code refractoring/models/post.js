@@ -1,5 +1,6 @@
 const db = require("../data/database");
 const { ObjectId } = require("mongodb");
+
 class Post {
   constructor(title, content, id) {
     this.title = title;

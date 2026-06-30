@@ -1,4 +1,10 @@
 const Post = require("../models/post");
+const {
+  getSessionErrorData,
+  flashErrorsToSession,
+} = require("../util/validation-session");
+
+const { postIsValid } = require("../util/validation");
 
 function getHome(req, res) {
   res.render("welcome", { csrfToken: req.csrfToken() });
@@ -10,22 +16,11 @@ async function getAdmin(req, res) {
   }
 
   const posts = await Post.fetchAll();
-
-  let sessionInputData = req.session.inputData;
-
-  if (!sessionInputData) {
-    sessionInputData = {
-      hasError: false,
-      title: "",
-      content: "",
-    };
-  }
-
-  req.session.inputData = null;
+  const inputData = getSessionErrorData(req, "", "");
 
   res.render("admin", {
     posts,
-    inputData: sessionInputData,
+    inputData,
     csrfToken: req.csrfToken(),
   });
 }
@@ -38,21 +33,11 @@ async function getPost(req, res) {
     return res.render("404"); // 404.ejs is missing at this point - it will be added later!
   }
 
-  let sessionInputData = req.session.inputData;
-
-  if (!sessionInputData) {
-    sessionInputData = {
-      hasError: false,
-      title: post.title,
-      content: post.content,
-    };
-  }
-
-  req.session.inputData = null;
+  const inputData = getSessionErrorData(req, post.title, post.content);
 
   res.render("single-post", {
     post,
-    inputData: sessionInputData,
+    inputData,
     csrfToken: req.csrfToken(),
   });
 }
@@ -61,21 +46,19 @@ async function createPost(req, res) {
   const enteredTitle = req.body.title;
   const enteredContent = req.body.content;
 
-  if (
-    !enteredTitle ||
-    !enteredContent ||
-    enteredTitle.trim() === "" ||
-    enteredContent.trim() === ""
-  ) {
-    req.session.inputData = {
-      hasError: true,
-      message: "Invalid input - please check your data.",
-      title: enteredTitle,
-      content: enteredContent,
-    };
-
-    res.redirect("/admin");
-    return; // or return res.redirect('/admin'); => Has the same effect
+  if (!postIsValid(enteredTitle, enteredContent)) {
+    flashErrorsToSession(
+      req,
+      {
+        message: "Invalid input - please check your data.",
+        title: enteredTitle,
+        content: enteredContent,
+      },
+      function () {
+        res.redirect("/admin");
+      },
+    );
+    return;
   }
 
   const newPost = new Post(enteredTitle, enteredContent);
@@ -88,20 +71,18 @@ async function updatePost(req, res) {
   const enteredTitle = req.body.title;
   const enteredContent = req.body.content;
 
-  if (
-    !enteredTitle ||
-    !enteredContent ||
-    enteredTitle.trim() === "" ||
-    enteredContent.trim() === ""
-  ) {
-    req.session.inputData = {
-      hasError: true,
-      message: "Invalid input - please check your data.",
-      title: enteredTitle,
-      content: enteredContent,
-    };
-
-    res.redirect(`/posts/${req.params.id}/edit`);
+  if (!postIsValid(enteredTitle, enteredContent)) {
+    flashErrorsToSession(
+      req,
+      {
+        message: "Invalid input - please check your data.",
+        title: enteredTitle,
+        content: enteredContent,
+      },
+      function () {
+        res.redirect(`/posts/${req.params.id}/edit`);
+      },
+    );
     return;
   }
 
