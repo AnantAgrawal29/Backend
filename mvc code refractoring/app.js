@@ -30,9 +30,6 @@ app.use(
     resave: false,
     saveUninitialized: false,
     store: sessionStore,
-    cookie: {
-      maxAge: 2 * 24 * 60 * 60 * 1000,
-    },
   }),
 );
 app.use(csrf());
@@ -40,7 +37,6 @@ app.use(csrf());
 app.use(async function (req, res, next) {
   const user = req.session.user;
   const isAuth = req.session.isAuthenticated;
-  console.log(req.session);
   if (!user || !isAuth) {
     return next();
   }

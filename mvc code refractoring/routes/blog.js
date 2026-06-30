@@ -149,17 +149,21 @@ router.post("/login", async function (req, res) {
     return;
   }
 
-  req.session.user = { id: existingUser._id, email: existingUser.email };
+  req.session.user = {
+    id: existingUser._id.toString(),
+    email: existingUser.email,
+  };
   req.session.isAuthenticated = true;
-  req.session.save(function () {
-    console.log(req.session);
+  req.session.save(function (err) {
+    if (err) {
+      console.error("SESSION SAVE FAILED:", err);
+    }
     res.redirect("/admin");
   });
 });
 
 router.get("/admin", async function (req, res) {
-  console.log(req.session);
-  if (!req.session.isAuthenticated) {
+  if (!res.locals.isAuth) {
     return res.status(401).render("401");
   }
 
