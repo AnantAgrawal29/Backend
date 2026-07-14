@@ -1,0 +1,16 @@
+{
+  "name": "online-shop",
+  "version": "1.0.0",
+  "description": "An online shop",
+  "license": "MIT",
+  "author": "Anant Agrawal",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
