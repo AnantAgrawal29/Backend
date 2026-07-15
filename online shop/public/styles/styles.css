@@ -1,12 +1,7 @@
-main {
-  width: 60%;
-  margin: auto;
-}
-
 main h1 {
   font-size: 1.7rem;
   color: aliceblue;
-  margin: auto 1rem;
+  margin: 1.5rem 1rem auto 1rem;
 }
 
 main .products {
@@ -26,7 +21,7 @@ main .product {
   padding-bottom: 2rem;
   text-align: center;
   border-radius: 8px;
-  background-color: rgba(35, 37, 42, 0.826);
+  background-color: rgb(35, 37, 43);
 }
 
 main .product-image img {
@@ -48,11 +43,10 @@ main .product-details a {
   font-size: 0.9rem;
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
-  border: 2px solid rgb(87, 142, 236);
-  color: aliceblue;
+  border: 2px solid rgb(178, 204, 249);
+  color: rgb(178, 204, 249);
 }
 
 main .product-details a:hover {
   color: rgb(87, 142, 236);
-  background-color: rgb(40, 40, 51);
 }
