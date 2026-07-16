@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs', { title: 'Cart' }) %>
+        <link rel="stylesheet" href="/styles/cart.css">
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <h1>Your Cart</h1>
+            <ul id="cart-added">
+                <%- include('includes/cart-item.ejs') %>
+            </ul>
+            <div id="total-container">
+                <h2>Total: $<span id="order-total">119.98</span></h2>
+                <div>
+                    <p class="hidden">Log in to proceed and purchase the items.</p>
+                    <button class="btn-fill buy">Buy Products</button>
+                </div>
+            </div>
+        </main>
+
+</body>
+
+</html>

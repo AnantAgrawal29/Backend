@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs', { title: 'All Products' }) %>
+        <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <h1>
+                <%= isAdmin ? 'Product Administration' : 'All Products' %>
+            </h1>
+            <% if(isAdmin) { %>
+                <h2>Manage Products</h2>
+                <a href="/add-product"><button class="btn-fill">Add Product</button></a>
+                <% } %>
+                    <ul class="products">
+                        <%- include('includes/product.ejs', { isAdmin }) %>
+                    </ul>
+        </main>
+</body>
+
+</html>

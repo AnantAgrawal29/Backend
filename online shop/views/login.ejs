@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs', { title: 'Login' }) %>
+        <link rel="stylesheet" href="/styles/signup.css">
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <h1>Login</h1>
+            <form action="/login" method="post">
+                <label for="email">E-mail</label>
+                <input name="email" id="email" type="email" required>
+                <label for="password">Password</label>
+                <input name="password" id="password" type="password" required>
+                <button class="btn-fill">Login</button>
+                <button class="btn">Create a new user</button>
+            </form>
+        </main>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+<li class="product">
+    <div class="product-image">
+        <img src="assets/mousepad.jpg" alt="mousepad">
+    </div>
+    <div class="product-details">
+        <h2>White Mouse Pad</h2>
+        <% if(!isAdmin) { %>
+            <a href="/product/<%= 12 %>">View Product</a>
+            <% } else { %>
+                <a href="/update-product">View & Edit</a>
+                <a href="#">Delete</a>
+                <% } %>
+    </div>
+</li>

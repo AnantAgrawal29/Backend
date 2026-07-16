@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs', { title: 'Product Name' }) %>
+        <link rel="stylesheet" href="/styles/product.css">
+        <style>
+            form button {
+                border: none;
+                background-color: transparent;
+            }
+        </style>
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <div id="product-info">
+                <div id="product-display">
+                    <div>
+                        <img src="/assets/mousepad.jpg" alt="product">
+                    </div>
+                    <div id="product-tags">
+                        <h1>Magic Trackpad</h1>
+                        <p id="price-tag">$59.99</p>
+                        <form>
+                            <button><a href="/add-to-cart">Add to Cart</a></button>
+                        </form>
+                    </div>
+                </div>
+                <div id="product-description">
+                    <p>This helps a lot is moving the mouse
+                        <br><br>
+                        I am using it for recording my movements
+                    </p>
+                </div>
+            </div>
+        </main>
+</body>
+
+</html>

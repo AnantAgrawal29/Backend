@@ -65,3 +65,7 @@ p {
   border-color: rgb(87, 142, 236);
   outline: none;
 }
+
+.user {
+  color: rgb(178, 204, 249);
+}

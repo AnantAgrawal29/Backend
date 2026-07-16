@@ -1,0 +1,22 @@
+<li class="order">
+    <ul>
+        <p class="order-item"><span class="order-total">$239.96</span> - <span class="date">Thu,
+                August 19, 2021</span></p>
+        <% if(isAdmin) { %>
+            <p class="user"><i>Manuel lorenz</i></p>
+            <p class="address"><i>Teststreet data</i></p>
+            <% } %>
+                <%- include('order-item.ejs') %>
+                    <% if(isAdmin) { %>
+                        <form action="/orders" method="post">
+                            <select name="orderStatus" id="status">
+                                <option value="pending">Pending</option>
+                                <option value="fulfilled">Fulfilled</option>
+                                <option value="canceled">Cancelled</option>
+                            </select>
+                            <button class="btn-trans">Update</button>
+                        </form>
+                        <% } %>
+    </ul>
+    <button class="tag">PENDING</button>
+</li>

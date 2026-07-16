@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs', { title: 'Signup' }) %>
+        <link rel="stylesheet" href="/styles/signup.css">
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <h1>Create New Account</h1>
+            <form action="/signup" method="post">
+                <label for="email">E-mail</label>
+                <input name="email" id="email" type="email" required>
+                <label for="confirmEmail">Confirm Email</label>
+                <input name="confirmEmail" id="confirm-email" type="email" required>
+                <label for="password">Password</label>
+                <input name="password" id="password" type="password" required>
+                <hr>
+                <label for="fullName">Full Name</label>
+                <input name="fullName" id="fullname" type="text" required>
+                <label for="street">Street</label>
+                <input name="street" id="street" type="text" required>
+                <label for="postalCode">Postal Code</label>
+                <input name="postalCode" id="postalcode" type="number" required>
+                <label for="city">City</label>
+                <input name="city" id="city" type="text" required>
+                <button class="btn-fill">Create Account</button>
+                <button class="btn">Login instead</button>
+            </form>
+        </main>
+</body>
+
+</html>
