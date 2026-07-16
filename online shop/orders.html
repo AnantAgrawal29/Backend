@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders</title>
+    <link rel="stylesheet" href="public/styles/shared.css">
+    <link rel="stylesheet" href="public/styles/orders.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div id="logo">
+                <a href="index.html"><img src="assets/logo.png" alt="Website Logo"></a>
+            </div>
+            <div class="nav-items">
+                <ul>
+                    <li><a href="index.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a><span>0</span></li>
+                    <li><a href="signup.html">Signup</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                    <li><a href="#">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>All your Orders</h1>
+        <ul id="order-list">
+            <li class="order">
+                <ul>
+                    <p class="order-item"><span class="order-total">$239.96</span> - <span class="date">Thu,
+                            August 19, 2021</span></p>
+                    <li>
+                        <span class="order-name">Magic Trackpad</span> -
+                        <span class="pricing">
+                            $<span class="item-total">239.99</span>
+                            ($<span class="item-price">59.99</span> x <span class="item-quantity">4</span>)
+                        </span>
+                    </li>
+                </ul>
+                <button class="tag">PENDING</button>
+            </li>
+        </ul>
+    </main>
+</body>
+
+</html>

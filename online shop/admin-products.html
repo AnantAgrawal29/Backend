@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products</title>
+    <link rel="stylesheet" href="public/styles/shared.css">
+    <link rel="stylesheet" href="public/styles/styles.css">
+    <style>
+        main h1,
+        h2 {
+            color: aliceblue;
+        }
+
+        main h2 {
+            margin-bottom: 0.7rem;
+        }
+    </style>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div id="logo">
+                <a href="index.html"><img src="assets/logo.png" alt="Website Logo"></a>
+            </div>
+            <div class="nav-items">
+                <ul>
+                    <li><a href="admin-products.html">Manage Products</a></li>
+                    <li><a href="admin-orders.html">Manage Orders</a></li>
+                    <li><a id="" href="#">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Product Administration</h1>
+        <h2>Manage Products</h2>
+        <a href="add-product.html"><button class="btn-fill">Add Product</button></a>
+        <ul class="products">
+            <li class="product">
+                <div class="product-image">
+                    <img src="assets/mousepad.jpg" alt="mousepad">
+                </div>
+                <div class="product-details">
+                    <h2>White Mouse Pad</h2>
+                    <a href="update-product.html">View & Edit</a>
+                    <a href="#">Delete</a>
+                </div>
+            </li>
+        </ul>
+    </main>
+</body>
+
+</html>

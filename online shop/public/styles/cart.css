@@ -67,3 +67,8 @@ main {
 #total-container h2 {
   font-size: 1.4rem;
 }
+
+.buy {
+  margin: 0;
+  font-size: 0.9rem;
+}
