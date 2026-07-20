@@ -2,16 +2,16 @@
 <html lang="en">
 
 <head>
-    <%- include('includes/head.ejs', { title: 'Cart' }) %>
+    <%- include('../includes/head.ejs', { title: 'Cart' }) %>
         <link rel="stylesheet" href="/styles/cart.css">
 </head>
 
 <body>
-    <%- include('includes/header.ejs') %>
+    <%- include('../includes/header.ejs') %>
         <main>
             <h1>Your Cart</h1>
             <ul id="cart-added">
-                <%- include('includes/cart-item.ejs') %>
+                <%- include('../includes/cart-item.ejs') %>
             </ul>
             <div id="total-container">
                 <h2>Total: $<span id="order-total">119.98</span></h2>

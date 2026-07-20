@@ -1,9 +1,29 @@
+const CSRF_SECRET =
+  "91394dac23f2fb3e0babf7eb4a740518b95934b09a5a4923ee84ca34b469e7f0";
+const SESSION_SECRET =
+  "8164ea021f026765eb74857df06b94b2e3490ff4cec4e680ee2b472a954a1eff";
+const MONGO_URI = "mongodb://localhost:27017/online-shop";
+
 const path = require("path");
 const express = require("express");
 const session = require("express-session");
+const cookieParser = require("cookie-parser");
 const { MongoStore } = require("connect-mongo");
-// const session = require("express-session");
+
 const app = express();
+const { doubleCsrf } = require("csrf-csrf");
+const {
+  invalidCsrfTokenError, // This is just for convenience if you plan on making your own middleware.
+  generateCsrfToken, // Use this in your routes to provide a CSRF token.
+  validateRequest, // Also a convenience if you plan on making your own middleware.
+  doubleCsrfProtection, // This is the default CSRF protection middleware.
+} = doubleCsrf({
+  // below string generated from node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+  // take the secret from here to a .env file before publishing -
+  // check csrf-token-protection.js in root folder
+  getSecret: (req) => CSRF_SECRET,
+  getSessionIdentifier: (req) => req.session.id, // return the requests unique identifier
+});
 
 const authRoutes = require("./routes/auth.routes");
 const db = require("./data/database");
@@ -16,12 +36,11 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use(
   session({
-    secret: "foo",
+    secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
-      mongoUrl: "mongodb://localhost:27017",
-      dbName: "online-shop",
+      mongoUrl: MONGO_URI,
       autoRemove: "native",
     }),
     cookie: {
@@ -29,47 +48,50 @@ app.use(
     },
   }),
 );
+app.use(cookieParser);
+app.use(doubleCsrfProtection);
 
 app.get("/", function (req, res) {
-  res.render("all-products", { isAdmin: false });
+  console.log(csrf);
+  res.render("customer/product/all-products", { isAdmin: false });
 });
 
 app.get("/manage-products", function (req, res) {
-  res.render("all-products", { isAdmin: true });
+  res.render("customer/product/all-products", { isAdmin: true });
 });
 
 app.get("/cart", function (req, res) {
-  res.render("cart");
+  res.render("customer/cart/cart");
 });
 
 app.get("/orders", function (req, res) {
-  res.render("orders", { isAdmin: false });
+  res.render("customer/orders", { isAdmin: false });
 });
 
 app.get("/manage-orders", function (req, res) {
-  res.render("orders", { isAdmin: true });
+  res.render("customer/orders", { isAdmin: true });
 });
 
 app.get("/add-product", function (req, res) {
-  res.render("add-product");
+  res.render("customer/product/add-product");
 });
 
 app.post("/add-product", function (req, res) {
   console.log(req.body);
-  res.render("add-product");
+  res.render("customer/product/add-product");
 });
 
 app.get("/update-product", function (req, res) {
-  res.render("update-product");
+  res.render("customer/product/update-product");
 });
 
 app.post("/update-product", function (req, res) {
   console.log(req.body);
-  res.render("update-product");
+  res.render("customer/product/update-product");
 });
 
 app.get("/product/:id", function (req, res) {
-  res.render("product");
+  res.render("customer/product/product");
 });
 
 app.post("/product/:id", function (req, res) {
