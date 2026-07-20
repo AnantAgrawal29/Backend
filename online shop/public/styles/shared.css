@@ -1,8 +1,18 @@
+html {
+  --color-light-blue: aliceblue;
+  --color-primary-blue: rgb(178, 204, 249);
+  --color-secondary-blue: rgb(87, 142, 236);
+  --color-btn-normal: rgb(45, 112, 228);
+  --color-btn-hover: rgb(11, 79, 196);
+  --color-background: rgb(35, 37, 43);
+  --color-heading: rgba(240, 248, 255, 0.331);
+}
+
 body {
   padding: 0 0 2rem 0;
   margin: 0 1rem;
   background-color: rgb(19, 20, 24);
-  font-family: sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 nav {
@@ -13,7 +23,7 @@ nav {
   width: 60%;
   height: 4rem;
   padding-bottom: 0.4rem;
-  border-bottom: 2px solid rgb(178, 204, 249);
+  border-bottom: 2px solid var(--color-primary-blue);
 }
 
 #logo {
@@ -39,30 +49,30 @@ nav ul li {
 
 nav ul a {
   text-decoration: none;
-  color: rgb(178, 204, 249);
+  color: var(--color-primary-blue);
   font-size: 1rem;
   padding: 0.5rem;
   border-radius: 6px;
 }
 
 nav ul a:hover {
-  color: rgb(87, 142, 236);
-  background-color: rgb(35, 37, 43);
+  color: var(--color-secondary-blue);
+  background-color: var(--color-background);
 }
 
 nav ul #logout {
-  border: 1px solid rgb(178, 204, 249);
+  border: 1px solid var(--color-primary-blue);
   padding: 0.5rem;
   border-radius: 4px;
 }
 
 nav ul #logout:hover {
-  color: rgb(87, 142, 236);
+  color: var(--color-secondary-blue);
 }
 
 nav ul span {
-  color: aliceblue;
-  background-color: rgb(87, 142, 236);
+  color: var(--color-light-blue);
+  background-color: var(--color-secondary-blue);
   padding: 0.2rem 0.75rem;
   border-radius: 40%;
   margin-left: 0.3rem;
@@ -101,6 +111,7 @@ main .error {
 .btn,
 .btn-fill,
 .btn-trans {
+  font: inherit;
   font-size: 1rem;
   display: block;
   margin: 1rem auto;
@@ -111,32 +122,35 @@ main .error {
 }
 
 .btn-fill {
-  color: aliceblue;
-  background-color: rgb(45, 112, 228);
+  color: var(--color-light-blue);
+  background-color: var(--color-btn-normal);
 }
 
-.btn-fill:hover {
-  background-color: rgb(11, 79, 196);
+.btn-fill:hover,
+.btn-fill:active {
+  background-color: var(--color-btn-hover);
 }
 
 .btn-trans {
   background-color: transparent;
-  color: rgb(178, 204, 249);
-  border: 1px solid rgb(87, 142, 236);
+  color: var(--color-primary-blue);
+  border: 1px solid var(--color-secondary-blue);
 }
 
-.btn-trans:hover {
-  color: rgb(87, 142, 236);
+.btn-trans:hover,
+.btn-trans:active {
+  color: var(--color-secondary-blue);
 }
 
 .btn {
   background-color: transparent;
-  color: rgb(178, 204, 249);
+  color: var(--color-primary-blue);
   padding: 0;
 }
 
-.btn:hover {
-  color: rgb(87, 142, 236);
+.btn:hover,
+.btn:active {
+  color: var(--color-secondary-blue);
 }
 
 a {

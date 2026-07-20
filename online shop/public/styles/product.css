@@ -53,3 +53,9 @@ p {
   color: aliceblue;
   background-color: #2f3c54;
 }
+
+form button {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}

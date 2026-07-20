@@ -2,17 +2,15 @@
 <html lang="en">
 
 <head>
-    <%- include('includes/head.ejs',{ title: heading }) %>
+    <%- include('includes/head.ejs',{ title: 'Add Product' }) %>
         <link rel="stylesheet" href="/styles/update-product.css">
 </head>
 
 <body>
     <%- include('includes/header.ejs') %>
         <main>
-            <h1>
-                <%= heading %>
-            </h1>
-            <form>
+            <h1>Add new Product</h1>
+            <form action="/add-product" method="post">
                 <label for="title">Title</label>
                 <input name="title" id="title" type="text" required>
                 <label for="title">Image</label>

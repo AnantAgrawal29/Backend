@@ -4,12 +4,6 @@
 <head>
     <%- include('includes/head.ejs', { title: 'Product Name' }) %>
         <link rel="stylesheet" href="/styles/product.css">
-        <style>
-            form button {
-                border: none;
-                background-color: transparent;
-            }
-        </style>
 </head>
 
 <body>
@@ -23,8 +17,8 @@
                     <div id="product-tags">
                         <h1>Magic Trackpad</h1>
                         <p id="price-tag">$59.99</p>
-                        <form>
-                            <button><a href="/add-to-cart">Add to Cart</a></button>
+                        <form action="/product/<%= 12 %>" method="post">
+                            <button><a>Add to Cart</a></button>
                         </form>
                     </div>
                 </div>

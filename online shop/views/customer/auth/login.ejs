@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-    <%- include('includes/head.ejs', { title: 'Login' }) %>
+    <%- include('../includes/head.ejs', { title: 'Login' }) %>
         <link rel="stylesheet" href="/styles/signup.css">
 </head>
 
 <body>
-    <%- include('includes/header.ejs') %>
+    <%- include('../includes/header.ejs') %>
         <main>
             <h1>Login</h1>
             <form action="/login" method="post">
@@ -15,8 +15,8 @@
                 <input name="email" id="email" type="email" required>
                 <label for="password">Password</label>
                 <input name="password" id="password" type="password" required>
-                <button class="btn-fill">Login</button>
-                <button class="btn">Create a new user</button>
+                <button class="btn-fill" type="submit">Login</button>
+                <button class="btn" onclick="window.location.href = '/signup'">Create a new user</button>
             </form>
         </main>
 </body>

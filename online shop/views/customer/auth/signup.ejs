@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-    <%- include('includes/head.ejs', { title: 'Signup' }) %>
+    <%- include('../includes/head.ejs', { title: 'Signup' }) %>
         <link rel="stylesheet" href="/styles/signup.css">
 </head>
 
 <body>
-    <%- include('includes/header.ejs') %>
+    <%- include('../includes/header.ejs') %>
         <main>
             <h1>Create New Account</h1>
             <form action="/signup" method="post">
@@ -23,11 +23,11 @@
                 <label for="street">Street</label>
                 <input name="street" id="street" type="text" required>
                 <label for="postalCode">Postal Code</label>
-                <input name="postalCode" id="postalcode" type="number" required>
+                <input name="postalCode" id="postalcode" type="text" minlength="5" maxlength="5" required>
                 <label for="city">City</label>
                 <input name="city" id="city" type="text" required>
-                <button class="btn-fill">Create Account</button>
-                <button class="btn">Login instead</button>
+                <button class="btn-fill" type="submit">Create Account</button>
+                <button class="btn" onclick="window.location.href = '/login'">Login instead</button>
             </form>
         </main>
 </body>

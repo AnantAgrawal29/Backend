@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs',{ title: 'Update Product' }) %>
+        <link rel="stylesheet" href="/styles/update-product.css">
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <h1>Update Product</h1>
+            <form action="/update-product" method="post">
+                <label for="title">Title</label>
+                <input name="title" id="title" type="text" required>
+                <label for="title">Image</label>
+                <input name="image" id="image" type="file" required>
+                <label for="title">Summary</label>
+                <input name="summary" id="summary" type="text" required>
+                <label for="price">Price</label>
+                <input name="price" id="price" type="number" required>
+                <label for="description">Description</label>
+                <textarea name="description" id="description" rows="8" required></textarea>
+                <button class="btn-trans" type="reset">Reset</button>
+                <button class="btn-fill" type="submit">Save</button>
+            </form>
+        </main>
+</body>
+
+</html>

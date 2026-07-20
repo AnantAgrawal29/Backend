@@ -1,21 +1,22 @@
 main h1 {
   text-align: center;
-  color: rgba(240, 248, 255, 0.331);
+  color: var(--color-heading);
   font-size: 1.75rem;
 }
 
 main form {
-  background-color: rgb(35, 37, 43);
+  background-color: var(--color-background);
   width: 30%;
   margin: auto;
   padding: 1rem 1.5rem 0.1rem 1.5rem;
   border-radius: 8px;
   font-size: 0.9rem;
   text-align: center;
-  color: aliceblue;
+  color: var(--color-light-blue);
 }
 
 main form input {
+  font: inherit;
   display: block;
   width: 90%;
   margin: 0.5rem auto 0.9rem auto;
@@ -30,5 +31,5 @@ main form input:focus {
 
 main form hr {
   margin: 1rem auto;
-  border: 1.5px solid rgb(178, 204, 249);
+  border: 1.5px solid var(--color-primary-blue);
 }
