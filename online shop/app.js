@@ -5,13 +5,21 @@ const SESSION_SECRET =
 const MONGO_URI = "mongodb://localhost:27017/online-shop";
 
 const path = require("path");
+
 const express = require("express");
 const session = require("express-session");
 const cookieParser = require("cookie-parser");
 const { MongoStore } = require("connect-mongo");
 
-const app = express();
+const db = require("./data/database");
+const authRoutes = require("./routes/auth.routes");
+
 const { doubleCsrf } = require("csrf-csrf");
+const csrfMiddleware = require("./middlewares/csrf.token");
+const errorMiddleware = require("./middlewares/error-handler");
+
+const app = express();
+
 const {
   invalidCsrfTokenError, // This is just for convenience if you plan on making your own middleware.
   generateCsrfToken, // Use this in your routes to provide a CSRF token.
@@ -24,9 +32,6 @@ const {
   getSecret: (req) => CSRF_SECRET,
   getSessionIdentifier: (req) => req.session.id, // return the requests unique identifier
 });
-
-const authRoutes = require("./routes/auth.routes");
-const db = require("./data/database");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -44,15 +49,15 @@ app.use(
       autoRemove: "native",
     }),
     cookie: {
-      maxAge: 24 * 60 * 60,
+      maxAge: 2 * 24 * 60 * 60 * 1000,
     },
   }),
 );
-app.use(cookieParser);
+app.use(cookieParser());
 app.use(doubleCsrfProtection);
+app.use(csrfMiddleware);
 
 app.get("/", function (req, res) {
-  console.log(csrf);
   res.render("customer/product/all-products", { isAdmin: false });
 });
 
@@ -100,15 +105,19 @@ app.post("/product/:id", function (req, res) {
 });
 
 app.get("/404", function (req, res) {
-  res.status(404).render("404");
+  res.status(404).render("shared/404");
+});
+
+app.get("/500", function (req, res) {
+  res.status(500).render("shared/500");
 });
 
 app.use(authRoutes);
 
-app.use(function (error, req, res, next) {
-  res.status(500).render("500");
-});
+app.use(errorMiddleware);
 
-db.connectDB().then(function () {
-  app.listen(3000);
-});
+db.connectDB()
+  .then(function () {
+    app.listen(3000);
+  })
+  .catch((err) => console.error(err + "\nFailed to connect to database"));

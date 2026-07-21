@@ -10,7 +10,6 @@ function getLogin(req, res) {
 
 async function signup(req, res) {
   const data = req.body;
-
   if (data.email !== data.confirmEmail || data.email.trim() === "") return;
 
   const user = new User(
