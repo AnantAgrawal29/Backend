@@ -2,15 +2,16 @@
 <html lang="en">
 
 <head>
-    <%- include('../includes/head.ejs', { title: 'Signup' }) %>
+    <%- include('../../shared/includes/head.ejs', { title: 'Signup' }) %>
         <link rel="stylesheet" href="/styles/signup.css">
 </head>
 
 <body>
-    <%- include('../includes/header.ejs') %>
+    <%- include('../../shared/includes/header.ejs') %>
         <main>
             <h1>Create New Account</h1>
             <form action="/signup" method="post">
+                <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
                 <label for="email">E-mail</label>
                 <input name="email" id="email" type="email" required>
                 <label for="confirmEmail">Confirm Email</label>

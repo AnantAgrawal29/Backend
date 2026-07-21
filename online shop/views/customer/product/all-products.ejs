@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-    <%- include('../includes/head.ejs', { title: 'All Products' }) %>
+    <%- include('../../shared/includes/head.ejs', { title: 'All Products' }) %>
         <link rel="stylesheet" href="/styles/styles.css">
 </head>
 
 <body>
-    <%- include('../includes/header.ejs') %>
+    <%- include('../../shared/includes/header.ejs') %>
         <main>
             <h1>
                 <%= isAdmin ? 'Product Administration' : 'All Products' %>
@@ -17,7 +17,7 @@
                 <a href="/add-product"><button class="btn-fill">Add Product</button></a>
                 <% } %>
                     <ul class="products">
-                        <%- include('../includes/product-item.ejs', { isAdmin }) %>
+                        <%- include('../../shared/includes/product-item.ejs', { isAdmin }) %>
                     </ul>
         </main>
 </body>

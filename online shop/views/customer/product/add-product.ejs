@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-    <%- include('../includes/head.ejs',{ title: 'Add Product' }) %>
+    <%- include('../../shared/includes/head.ejs',{ title: 'Add Product' }) %>
         <link rel="stylesheet" href="/styles/update-product.css">
 </head>
 
 <body>
-    <%- include('../includes/header.ejs') %>
+    <%- include('../../shared/includes/header.ejs') %>
         <main>
             <h1>Add new Product</h1>
             <form action="/add-product" method="post">

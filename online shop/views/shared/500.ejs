@@ -4,17 +4,14 @@
 <head>
     <%- include('includes/head.ejs', { title: '500' }) %>
         <link rel="stylesheet" href="/styles/styles.css">
-        <style>
-            body {
-                text-align: center;
-            }
-        </style>
 </head>
 
 <body>
     <%- include('includes/header.ejs') %>
         <main>
-            <h1>Interal Error 500!</h1>
+            <h1>Something Went Wrong!</h1>
+            <p>Something is not working from our end!</p>
+            <button class="btn-fill" onclick="window.location.href = '/'">Back To Safety</button>
         </main>
 </body>
 
