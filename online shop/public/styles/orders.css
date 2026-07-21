@@ -1,5 +1,5 @@
 main h1 {
-  color: aliceblue;
+  color: var(--color-light-blue);
   font-size: 1.7rem;
   padding-left: 3rem;
 }
@@ -11,12 +11,12 @@ main h1 {
 .order {
   display: flex;
   justify-content: space-between;
-  background-color: rgb(35, 37, 43);
+  background-color: var(--color-background);
   border-radius: 4px;
   margin: 1rem 0.3rem;
   width: 80%;
   padding: 0.5rem;
-  color: aliceblue;
+  color: var(--color-light-blue);
 }
 
 p {
@@ -30,7 +30,7 @@ p {
 }
 
 .order-total {
-  color: rgb(178, 204, 249);
+  color: var(--color-primary-blue);
 }
 
 .order ul li {
@@ -45,9 +45,9 @@ p {
   font-size: 0.8rem;
   padding: 0 0.7rem;
   border-radius: 10px;
-  color: aliceblue;
+  color: var(--color-light-blue);
   border: none;
-  background-color: rgb(87, 142, 236);
+  background-color: var(--color-secondary-blue);
 }
 
 .btn-trans {
@@ -62,10 +62,10 @@ p {
 }
 
 #status:focus {
-  border-color: rgb(87, 142, 236);
+  border-color: var(--color-secondary-blue);
   outline: none;
 }
 
 .user {
-  color: rgb(178, 204, 249);
+  color: var(--color-primary-blue);
 }

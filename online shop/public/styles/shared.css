@@ -4,8 +4,10 @@ html {
   --color-secondary-blue: rgb(87, 142, 236);
   --color-btn-normal: rgb(45, 112, 228);
   --color-btn-hover: rgb(11, 79, 196);
+  --color-fill: rgb(47, 60, 84);
   --color-background: rgb(35, 37, 43);
   --color-heading: rgba(240, 248, 255, 0.331);
+  --color-shadow: rgba(0, 0, 0, 0.5);
 }
 
 body {
