@@ -2,15 +2,19 @@ const db = require("../data/database");
 const bcrypt = require("bcryptjs");
 
 class User {
-  constructor(email, password, fullname, street, postal, city) {
+  constructor(email, password, fullname, street, postalCode, city) {
     this.email = email;
     this.password = password;
     this.name = fullname;
     this.address = {
       street,
-      postalCode: postal,
+      postalCode,
       city,
     };
+  }
+
+  async getUserWithSameEmail() {
+    return db.getDB().collection("users").findOne({ email: this.email });
   }
 
   async signup() {
@@ -21,6 +25,10 @@ class User {
       name: this.name,
       address: this.address,
     });
+  }
+
+  async hasMatchingPassword(hashedPassword) {
+    return bcrypt.compare(this.password, hashedPassword);
   }
 }
 

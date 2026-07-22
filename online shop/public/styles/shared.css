@@ -1,5 +1,5 @@
 html {
-  --color-light-blue: aliceblue;
+  --color-light-blue: rgb(240, 248, 255);
   --color-primary-blue: rgb(178, 204, 249);
   --color-secondary-blue: rgb(87, 142, 236);
   --color-btn-normal: rgb(45, 112, 228);
@@ -80,22 +80,26 @@ nav ul span {
   margin-left: 0.3rem;
 }
 
+a {
+  text-decoration: none;
+}
+
 main {
   width: 60%;
   margin: auto;
   padding-left: 5rem;
 }
 
-main .error {
+.hidden {
+  display: none;
+}
+
+.error {
   background-color: rgba(249, 180, 168, 0.975);
   padding: 0.5rem 1rem;
   border-radius: 4px;
   width: 80%;
   margin: 1rem auto;
-}
-
-.hidden {
-  display: none;
 }
 
 .error-heading {
@@ -153,8 +157,4 @@ main .error {
 .btn:hover,
 .btn:active {
   color: var(--color-secondary-blue);
-}
-
-a {
-  text-decoration: none;
 }
