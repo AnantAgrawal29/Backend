@@ -1,11 +1,17 @@
 const path = require("path");
+const crypto = require("crypto");
 const express = require("express");
 const session = require("express-session");
 const cookieParser = require("cookie-parser");
 const { MongoStore } = require("connect-mongo");
 
 const db = require("./data/database");
-const { CSRF_SECRET, SESSION_SECRET, MONGO_URI } = require("./config/config");
+const {
+  CSRF_SECRET,
+  SESSION_SECRET,
+  MONGO_URI,
+  COOKIE_SECRET,
+} = require("./config/config");
 const authRoutes = require("./routes/auth.routes");
 
 const { doubleCsrf } = require("csrf-csrf");
@@ -24,7 +30,7 @@ const {
   // take the secret from here to a .env file before publishing -
   // check csrf-token-protection.js in root folder
   getSecret: (req) => CSRF_SECRET,
-  getSessionIdentifier: (req) => req.session.id, // return the requests unique identifier
+  getSessionIdentifier: (req) => req.csrfAnonymousId, // bind CSRF to a signed anonymous cookie
   getCsrfTokenFromRequest: (req) => req.body._csrf,
   cookieName: "online-shop.csrf-token",
   cookieOptions: {
@@ -39,6 +45,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static("public"));
+app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.use(
@@ -55,7 +62,33 @@ app.use(
     },
   }),
 );
-app.use(cookieParser());
+
+// cookieParser(secret, options)
+// Create a new cookie parser middleware function using the given secret and options. Secret is a string or array used for signing cookies. This is optional and if not specified, will not parse signed cookies. If a string is provided, this is used as the secret. If an array is provided, an attempt will be made to unsign the cookie with each secret in order.
+app.use(cookieParser(COOKIE_SECRET));
+
+app.use(function ensureAnonymousCsrfId(req, res, next) {
+  const csrfAnonymousId = req.signedCookies.csrf_sid;
+
+  if (csrfAnonymousId) {
+    req.csrfAnonymousId = csrfAnonymousId;
+    return next();
+  }
+
+  const anonymousId = crypto.randomBytes(16).toString("hex");
+  req.csrfAnonymousId = anonymousId;
+
+  res.cookie("csrf_sid", anonymousId, {
+    signed: true,
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+    path: "/",
+  });
+
+  next();
+});
+
 app.use(doubleCsrfProtection);
 app.use(csrfMiddleware);
 

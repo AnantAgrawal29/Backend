@@ -1,5 +1,4 @@
 const express = require("express");
-const csrfMiddleware = require("../middlewares/csrf.token");
 const {
   getSignup,
   getLogin,
@@ -9,9 +8,9 @@ const {
 
 const router = express.Router();
 
-router.get("/login", csrfMiddleware, getLogin);
+router.get("/login", getLogin);
 
-router.get("/signup", csrfMiddleware, getSignup);
+router.get("/signup", getSignup);
 
 router.post("/login", login);
 

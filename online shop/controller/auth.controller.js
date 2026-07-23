@@ -1,5 +1,6 @@
 const User = require("../model/user.model");
 const authUtil = require("../util/authentication");
+const crypto = require("crypto");
 
 function getSignup(req, res) {
   res.render("customer/auth/signup");
@@ -48,7 +49,15 @@ async function login(req, res) {
   const hasCorrectPass = await user.hasMatchingPassword(existingUser.password);
   if (!hasCorrectPass) return res.redirect("/login");
 
-  authUtil.createUserSession(req, user, function (req, res) {
+  authUtil.createUserSession(req, existingUser, function () {
+    // give this browser a BRAND NEW identity, now that it's authenticated
+    const newId = crypto.randomBytes(16).toString("hex");
+    res.cookie("csrf_sid", newId, {
+      signed: true,
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+    });
     res.redirect("/");
   });
 }
