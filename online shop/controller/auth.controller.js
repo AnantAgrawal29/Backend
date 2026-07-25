@@ -1,3 +1,4 @@
+const { nextTick } = require("process");
 const User = require("../model/user.model");
 const authUtil = require("../util/authentication");
 const crypto = require("crypto");
@@ -10,7 +11,7 @@ function getLogin(req, res) {
   res.render("customer/auth/login");
 }
 
-async function signup(req, res) {
+async function signup(req, res, next) {
   const data = req.body;
   if (
     !data.email ||
@@ -33,15 +34,27 @@ async function signup(req, res) {
   const existingUser = await user.getUserWithSameEmail();
 
   if (existingUser) return res.redirect("/signup");
-  await user.signup();
+  try {
+    await user.signup();
+  } catch (error) {
+    next(error);
+    return;
+  }
 
   res.redirect("/login");
 }
 
-async function login(req, res) {
+async function login(req, res, next) {
   const data = req.body;
   const user = new User(data.email, data.password);
-  const existingUser = await user.getUserWithSameEmail();
+  let existingUser;
+
+  try {
+    existingUser = await user.getUserWithSameEmail();
+  } catch (error) {
+    next(error);
+    return;
+  }
 
   if (!existingUser) return res.redirect("/login");
 
@@ -62,9 +75,15 @@ async function login(req, res) {
   });
 }
 
+function logout(req, res) {
+  authUtil.destroyUserSession(req);
+  res.redirect("/login");
+}
+
 module.exports = {
   getSignup,
   getLogin,
   signup,
   login,
+  logout,
 };

@@ -2,8 +2,15 @@ const express = require("express");
 const router = express.Router();
 
 router.get("/", function (req, res) {
-  res.redirect("/all-products");
+  res.redirect("/products");
 });
-router.post();
+
+router.get("/404", function (req, res) {
+  res.status(404).render("shared/404");
+});
+
+router.get("/500", function (req, res) {
+  res.status(500).render("shared/500");
+});
 
 module.exports = router;
