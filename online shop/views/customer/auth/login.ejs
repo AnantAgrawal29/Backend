@@ -10,15 +10,24 @@
     <%- include('../../shared/includes/header.ejs') %>
         <main>
             <h1>Login</h1>
-            <form action="/login" method="post">
-                <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
-                <label for="email">E-mail</label>
-                <input name="email" id="email" type="email" required>
-                <label for="password">Password</label>
-                <input name="password" id="password" type="password" required>
-                <button class="btn-fill" type="submit">Login</button>
-                <button class="btn" type="button" onclick="window.location.href = '/signup'">Create a new user</button>
-            </form>
+            <% if(inputData.errorMessage) { %>
+                <div class="error">
+                    <h2 class="error-heading">Error</h2>
+                    <p class="error-description">
+                        <%= inputData.errorMessage %>
+                    </p>
+                </div>
+                <% } %>
+                    <form action="/login" method="post">
+                        <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                        <label for="email">E-mail</label>
+                        <input name="email" id="email" value="<%= inputData.email %>" type="email" required>
+                        <label for="password">Password</label>
+                        <input name="password" id="password" value="<%= inputData.password %>" type="password" required>
+                        <button class="btn-fill" type="submit">Login</button>
+                        <button class="btn" type="button" onclick="window.location.href = '/signup'">Create a new
+                            user</button>
+                    </form>
         </main>
 </body>
 
