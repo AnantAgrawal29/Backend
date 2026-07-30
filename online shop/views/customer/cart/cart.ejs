@@ -16,8 +16,11 @@
             <div id="total-container">
                 <h2>Total: $<span id="order-total">119.98</span></h2>
                 <div>
-                    <p class="hidden">Log in to proceed and purchase the items.</p>
-                    <button class="btn-fill buy">Buy Products</button>
+                    <% if(locals.isAuth) { %>
+                        <button class="btn-fill buy">Buy Products</button>
+                        <% } else { %>
+                            <p>Log in to proceed and purchase the items.</p>
+                            <% } %>
                 </div>
             </div>
         </main>

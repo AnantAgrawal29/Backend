@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 router.get("/products", function (req, res) {
-  res.render("customer/product/all-products", { isAdmin: false });
+  res.render("customer/product/all-products");
 });
 
 router.get("/add-product", function (req, res) {

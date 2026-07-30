@@ -63,8 +63,8 @@ app.use(checkAuthStatus);
 app.use(baseRoutes);
 app.use(productRoutes);
 
-app.get("/manage-products", function (req, res) {
-  res.render("customer/product/all-products", { isAdmin: true });
+app.get("/admin/products", function (req, res) {
+  res.render("customer/product/all-products");
 });
 
 app.get("/cart", function (req, res) {
@@ -72,11 +72,11 @@ app.get("/cart", function (req, res) {
 });
 
 app.get("/orders", function (req, res) {
-  res.render("customer/orders", { isAdmin: false });
+  res.render("customer/orders");
 });
 
-app.get("/manage-orders", function (req, res) {
-  res.render("customer/orders", { isAdmin: true });
+app.get("/admin/orders", function (req, res) {
+  res.render("customer/orders");
 });
 
 app.use(authRoutes);
