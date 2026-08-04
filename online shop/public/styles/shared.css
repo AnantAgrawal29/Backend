@@ -54,7 +54,9 @@ nav ul li form {
 }
 
 nav ul a,
-button {
+nav ul button,
+.overlay ul a,
+.overlay ul button {
   text-decoration: none;
   color: var(--color-primary-blue);
   font-size: 1rem;
@@ -67,22 +69,27 @@ button {
 }
 
 nav ul a:hover,
-nav ul button:hover {
+nav ul button:hover,
+.overlay ul a:hover,
+.overlay button:hover {
   color: var(--color-secondary-blue);
   background-color: var(--color-background);
 }
 
-nav ul #logout {
+nav ul .logout,
+.overlay ul .logout {
   border: 1px solid var(--color-primary-blue);
   padding: 0.5rem;
   border-radius: 4px;
 }
 
-nav ul #logout:hover {
+nav ul .logout:hover,
+.overlay ul .logout:hover {
   color: var(--color-secondary-blue);
 }
 
-nav ul span {
+nav ul span,
+.overlay ul span {
   color: var(--color-light-blue);
   background-color: var(--color-secondary-blue);
   padding: 0.2rem 0.75rem;
@@ -167,4 +174,77 @@ main {
 .btn:hover,
 .btn:active {
   color: var(--color-secondary-blue);
+}
+
+.menu-btn {
+  max-width: 5rem;
+  background-color: transparent;
+  cursor: pointer;
+  margin-right: 1rem;
+  padding: 0;
+  border: none;
+  display: none;
+}
+
+.menu-btn span {
+  background-color: var(--color-primary-blue);
+  height: 0.2rem;
+  border-radius: 10px;
+  width: 2rem;
+  display: block;
+  margin: 0.5rem;
+}
+
+.overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  background-color: rgb(19, 20, 24);
+  height: 100vh;
+  text-align: center;
+  padding-top: 2rem;
+  cursor: pointer;
+}
+
+.overlay ul {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  list-style: none;
+}
+
+.overlay ul li {
+  margin: 2rem;
+}
+
+.overlay .menu-btn {
+  position: absolute;
+  right: 0;
+  top: 10px;
+}
+
+.overlay .menu-btn:hover {
+  background-color: transparent;
+}
+
+.overlay .cross {
+  display: none;
+}
+
+@media (max-width: 52.75rem) {
+  nav ul a,
+  nav ul button {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 47rem) {
+  .nav-items {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
 }

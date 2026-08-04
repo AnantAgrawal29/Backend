@@ -139,6 +139,7 @@ async function login(req, res, next) {
       sameSite: "lax",
       path: "/",
     });
+    if (req.session.isAdmin) return res.redirect("/admin/products");
     res.redirect("/");
   });
 }

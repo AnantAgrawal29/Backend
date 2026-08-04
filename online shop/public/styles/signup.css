@@ -1,3 +1,6 @@
+main {
+  padding: 0;
+}
 main h1 {
   text-align: center;
   color: var(--color-heading);
@@ -32,4 +35,65 @@ main form input:focus {
 main form hr {
   margin: 1rem auto;
   border: 1.5px solid var(--color-primary-blue);
+}
+
+@media (max-width: 69rem) {
+  main form {
+    width: 45%;
+  }
+}
+
+@media (max-width: 48rem) {
+  main * {
+    box-sizing: border-box;
+  }
+  main form {
+    width: 65%;
+  }
+  main h1 {
+    font-size: 1.3rem;
+  }
+
+  main form {
+    font-size: 0.7rem;
+  }
+
+  main form .btn-fill,
+  .btn {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 37rem) {
+  main form {
+    width: 75%;
+  }
+
+  main form .btn-fill .btn {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  main {
+    margin: auto 5rem;
+  }
+  main form {
+    width: 95%;
+  }
+}
+
+@media (max-width: 25rem) {
+  main {
+    margin: auto 4rem;
+  }
+}
+
+@media (max-width: 21.8rem) {
+  main {
+    margin: auto 3.75rem;
+  }
+  main form {
+    width: 100%;
+  }
 }

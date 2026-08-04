@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../shared/includes/head.ejs', { title: 'All Products' }) %>
+        <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+    <%- include('../../shared/includes/header.ejs') %>
+        <main>
+            <h1>Product Administration</h1>
+            <h2>Manage Products</h2>
+            <a href="/admin/product/new"><button class="btn-fill">Add Product</button></a>
+            <ul class="products">
+                <%- include('../../shared/includes/product-item.ejs') %>
+            </ul>
+        </main>
+</body>
+
+</html>

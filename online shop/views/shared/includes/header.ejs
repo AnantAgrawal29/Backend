@@ -4,30 +4,21 @@
             <a href="/"><img src="/assets/logo.png" alt="Website Logo"></a>
         </div>
         <div class="nav-items">
-            <ul>
-                <% if(!locals.isAdmin) { %>
-                    <li><a href="/">Shop</a></li>
-                    <li><a href="/cart">Cart</a><span>0</span></li>
-                    <% } %>
-                        <% if(locals.isAuth) { %>
-                            <% if(locals.isAdmin) { %>
-                                <li><a href="/admin/products">Manage Products</a></li>
-                                <li><a href="/admin/orders">Manage Orders</a></li>
-                                <% } else { %>
-                                    <li><a href="/orders">Orders</a></li>
-                                    <% } %>
-                                        <li>
-                                            <form action="/logout" method="post">
-                                                <input type="hidden" value="<%= locals.csrfToken %>" name="_csrf">
-                                                <button type="submit">Logout</button>
-                                            </form>
-                                        </li>
-                                        <% } else { %>
-                                            <li><a href="/signup">Signup</a></li>
-                                            <li><a href="/login">Login</a></li>
-                                            <% } %>
-
-            </ul>
+            <%- include('nav-items.ejs') %>
         </div>
+        <button class="
+        menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </nav>
+    <aside class="overlay hidden">
+        <button class="menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <%- include('nav-items.ejs') %>
+    </aside>
 </header>

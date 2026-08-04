@@ -13,6 +13,7 @@ const db = require("./data/database");
 const authRoutes = require("./routes/auth.routes");
 const productRoutes = require("./routes/products.routes");
 const baseRoutes = require("./routes/base.routes");
+const adminRoutes = require("./routes/admin.routes");
 
 // Middlewares
 const {
@@ -62,20 +63,13 @@ app.use(checkAuthStatus);
 
 app.use(baseRoutes);
 app.use(productRoutes);
-
-app.get("/admin/products", function (req, res) {
-  res.render("customer/product/all-products");
-});
+app.use("/admin", adminRoutes); // /admin serves as path for all routes inside this file
 
 app.get("/cart", function (req, res) {
   res.render("customer/cart/cart");
 });
 
 app.get("/orders", function (req, res) {
-  res.render("customer/orders");
-});
-
-app.get("/admin/orders", function (req, res) {
   res.render("customer/orders");
 });
 

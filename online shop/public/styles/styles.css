@@ -1,3 +1,6 @@
+main {
+  padding-left: 0;
+}
 main h1 {
   font-size: 1.7rem;
   color: var(--color-light-blue);
@@ -62,4 +65,51 @@ main .product-details a:hover {
 
 main p {
   color: var(--color-light-blue);
+}
+
+@media (max-width: 62.5rem) {
+  main .products {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  main {
+    width: 50%;
+    text-align: center;
+  }
+
+  main h1 {
+    font-size: 1.3rem;
+  }
+
+  main h2 {
+    font-size: 1rem;
+  }
+
+  .btn-fill {
+    margin: 1rem auto;
+    font-size: 0.8rem;
+  }
+
+  main .product-details h2 {
+    font-size: 0.85rem;
+  }
+
+  main .product-details a {
+    font-size: 0.75rem;
+  }
+
+  main .products {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 25rem) {
+  main .product-details a {
+    display: block;
+    width: 50%;
+    margin: 0.5rem auto;
+    font-size: 0.7rem;
+  }
 }
