@@ -13,7 +13,7 @@ const {
   // check csrf-token-protection.js in root folder
   getSecret: (req) => CSRF_SECRET,
   getSessionIdentifier: (req) => req.csrfAnonymousId, // bind CSRF to a signed anonymous cookie
-  getCsrfTokenFromRequest: (req) => req.body._csrf,
+  getCsrfTokenFromRequest: (req) => req.body?._csrf || req.query?._csrf,
   cookieName: "token",
   cookieOptions: {
     sameSite: "lax",
@@ -24,7 +24,7 @@ const {
 });
 
 function generateCsrf_Token(req, res, next) {
-  res.locals.csrfToken = req.csrfToken();
+  res.locals.csrfToken = generateCsrfToken(req, res);
   next();
 }
 

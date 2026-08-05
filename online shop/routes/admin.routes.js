@@ -1,4 +1,6 @@
 const express = require("express");
+const router = express.Router();
+
 const {
   getProducts,
   addNewProduct,
@@ -7,7 +9,8 @@ const {
   updateProduct,
   getOrders,
 } = require("../controller/admin.controller");
-const router = express.Router();
+
+const imageUpload = require("../middlewares/image-upload");
 
 router.get("/products", getProducts);
 
@@ -15,10 +18,10 @@ router.get("/orders", getOrders);
 
 router.get("/product/new", getNewProduct);
 
-router.post("/product/new", addNewProduct);
+router.post("/products", imageUpload, addNewProduct);
 
 router.get("/update-product", getUpdateProduct);
 
-router.post("/update-product", updateProduct);
+router.post("/update-product", imageUpload, updateProduct);
 
 module.exports = router;

@@ -12,7 +12,7 @@ function getUpdateProduct(req, res) {
 
 function addNewProduct(req, res) {
   console.log(req.body);
-  res.render("admin/products/new-product");
+  res.redirect("/admin/products");
 }
 
 function updateProduct(req, res) {
