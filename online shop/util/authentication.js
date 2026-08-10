@@ -6,6 +6,7 @@ function createUserSession(req, user, action) {
 
 function destroyUserSession(req) {
   req.session.uid = null;
+  req.session.isAdmin = false;
 }
 
 module.exports = {

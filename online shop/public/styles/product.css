@@ -47,11 +47,16 @@ p {
 }
 
 #product-description {
-  padding: 2rem 1rem 1rem 1rem;
+  padding: 0 1rem;
+  white-space: pre-line;
   margin: 1rem auto;
   border-radius: 4px;
   color: var(--color-light-blue);
   background-color: var(--color-fill);
+}
+
+#product-description p {
+  margin: 0;
 }
 
 form button {

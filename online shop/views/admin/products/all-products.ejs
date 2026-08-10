@@ -13,7 +13,9 @@
             <h2>Manage Products</h2>
             <a href="/admin/product/new"><button class="btn-fill">Add Product</button></a>
             <ul class="products">
-                <%- include('../../shared/includes/product-item.ejs') %>
+                <% for(const product of products) { %>
+                    <%- include('../../shared/includes/product-item.ejs', { product }) %>
+                        <% } %>
             </ul>
         </main>
 </body>

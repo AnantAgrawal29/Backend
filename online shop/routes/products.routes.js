@@ -1,17 +1,11 @@
 const express = require("express");
+const prodControl = require("../controller/product.controller");
 const router = express.Router();
 
-router.get("/products", function (req, res) {
-  res.render("customer/products/all-products");
-});
+router.get("/products", prodControl.getProducts);
 
-router.get("/product/:id", function (req, res) {
-  res.render("customer/products/product");
-});
+router.get("/product/:id", prodControl.getProductById);
 
-router.post("/product/:id", function (req, res) {
-  console.log(req.params.id);
-  res.redirect("/cart");
-});
+router.post("/product/:id", prodControl.addProductToCart);
 
 module.exports = router;

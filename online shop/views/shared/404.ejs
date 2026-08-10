@@ -11,7 +11,12 @@
         <main>
             <h1>Page Not Found! 404</h1>
             <p>The requested page is not available!</p>
-            <button class="btn-fill" onclick="window.location.href = '/'">&#8592; Back To Safety</button>
+            <% if(locals.isAdmin) { %>
+                <button class="btn-fill" onclick="window.location.href='/admin/products'">&#8592; Back To
+                    Safety</button>
+                <% } else { %>
+                    <button class="btn-fill" onclick="window.location.href='/'">&#8592; Back To Safety</button>
+                    <% } %>
         </main>
 </body>
 

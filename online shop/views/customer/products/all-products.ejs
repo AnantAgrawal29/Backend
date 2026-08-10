@@ -11,7 +11,9 @@
         <main>
             <h1>All Products</h1>
             <ul class="products">
-                <%- include('../../shared/includes/product-item.ejs') %>
+                <% for(const product of products) { %>
+                    <%- include('../../shared/includes/product-item.ejs', { product }) %>
+                        <% } %>
             </ul>
         </main>
 </body>

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <%- include('../../shared/includes/head.ejs', { title: 'Product Name' }) %>
+    <%- include('../../shared/includes/head.ejs', { title: product.title }) %>
         <link rel="stylesheet" href="/styles/product.css">
 </head>
 
@@ -12,20 +12,23 @@
             <div id="product-info">
                 <div id="product-display">
                     <div>
-                        <img src="/assets/mousepad.jpg" alt="product">
+                        <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
                     </div>
                     <div id="product-tags">
-                        <h1>Magic Trackpad</h1>
-                        <p id="price-tag">$59.99</p>
-                        <form action="/product/<%= 12 %>" method="post">
+                        <h1>
+                            <%= product.title %>
+                        </h1>
+                        <p id="price-tag">$<%= (product.price).toFixed(2) %>
+                        </p>
+                        <form action="/product/<%= product.id %>" method="post">
+                            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
                             <button><a>Add to Cart</a></button>
                         </form>
                     </div>
                 </div>
                 <div id="product-description">
-                    <p>This helps a lot is moving the mouse
-                        <br><br>
-                        I am using it for recording my movements
+                    <p>
+                        <%= product.description %>
                     </p>
                 </div>
             </div>

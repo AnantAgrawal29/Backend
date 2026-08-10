@@ -1,14 +1,19 @@
 <li class="product">
     <div class="product-image">
-        <img src="/assets/mousepad.jpg" alt="mousepad">
+        <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
     </div>
     <div class="product-details">
-        <h2>White Mouse Pad</h2>
+        <h2>
+            <%= product.title %>
+        </h2>
         <% if(!locals.isAdmin) { %>
-            <a href="/product/<%= 12 %>">View Product</a>
+            <a href="/product/<%= product.id %>">View Product</a>
             <% } else { %>
-                <a href="/admin/update-product">View & Edit</a>
-                <a href="/admin/delete/<%= 12 %>">Delete</a>
+                <a href="/admin/products/<%= product.id %>">View & Edit</a>
+                <form action="/admin/delete/<%= product.id %>" method="post">
+                    <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                    <button>Delete</button>
+                </form>
                 <% } %>
     </div>
 </li>

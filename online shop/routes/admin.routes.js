@@ -8,6 +8,7 @@ const {
   getUpdateProduct,
   updateProduct,
   getOrders,
+  deleteProduct,
 } = require("../controller/admin.controller");
 
 const imageUpload = require("../middlewares/image-upload");
@@ -20,8 +21,10 @@ router.get("/product/new", getNewProduct);
 
 router.post("/products", imageUpload, addNewProduct);
 
-router.get("/update-product", getUpdateProduct);
+router.get("/products/:id", getUpdateProduct);
 
-router.post("/update-product", imageUpload, updateProduct);
+router.post("/products/:id", imageUpload, updateProduct);
+
+router.post("/delete/:id", deleteProduct);
 
 module.exports = router;

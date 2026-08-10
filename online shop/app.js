@@ -33,6 +33,7 @@ app.set("views", path.join(__dirname, "views"));
 
 // Static file hosting and url parsing
 app.use(express.static("public"));
+app.use("/products/assets", express.static("product-data"));
 app.use(express.json()); // for api calls
 app.use(express.urlencoded({ extended: false })); // for form data
 
