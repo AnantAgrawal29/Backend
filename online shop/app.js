@@ -24,6 +24,7 @@ const {
 
 const errorMiddleware = require("./middlewares/error-handler");
 const checkAuthStatus = require("./middlewares/check-auth");
+const protectRoutes = require("./middlewares/protect-routes");
 
 const app = express();
 
@@ -64,6 +65,8 @@ app.use(checkAuthStatus);
 
 app.use(baseRoutes);
 app.use(productRoutes);
+app.use(authRoutes);
+app.use(protectRoutes);
 app.use("/admin", adminRoutes); // /admin serves as path for all routes inside this file
 
 app.get("/cart", function (req, res) {
@@ -74,7 +77,6 @@ app.get("/orders", function (req, res) {
   res.render("customer/orders");
 });
 
-app.use(authRoutes);
 app.use(errorMiddleware);
 
 db.connectDB()
