@@ -3,14 +3,16 @@
 
 <head>
     <%- include('../../shared/includes/head.ejs',{ title: 'Add Product' }) %>
-        <link rel="stylesheet" href="/styles/update-product.css">
+        <link rel="stylesheet" href="/styles/forms.css">
+        <script src="/scripts/image-preview.js" defer></script>
 </head>
 
 <body>
     <%- include('../../shared/includes/header.ejs') %>
         <main>
             <h1>Add new Product</h1>
-            <%- include('../../shared/includes/product-form.ejs', { submitUrl: '/admin/products' }) %>
+            <%- include('../../shared/includes/product-form.ejs', { submitUrl: '/admin/products' , imageRequired: true
+                }) %>
         </main>
 </body>
 

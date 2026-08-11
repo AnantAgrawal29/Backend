@@ -2,6 +2,7 @@ const Product = require("../model/product.model");
 
 async function getProducts(req, res) {
   const products = await Product.findAll();
+  if (req.session.isAdmin) return res.redirect("/admin/products");
   res.render("customer/products/all-products", { products });
 }
 

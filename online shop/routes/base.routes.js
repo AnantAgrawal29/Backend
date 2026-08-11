@@ -9,6 +9,10 @@ router.get("/404", function (req, res) {
   res.status(404).render("shared/404");
 });
 
+router.get("/401", function (req, res) {
+  res.status(401).render("shared/401");
+});
+
 router.get("/500", function (req, res) {
   res.status(500).render("shared/500");
 });

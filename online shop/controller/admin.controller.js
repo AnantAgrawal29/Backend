@@ -21,6 +21,7 @@ async function getUpdateProduct(req, res, next) {
     product = await Product.findById(req.params.id);
   } catch (error) {
     next(error);
+    return;
   }
   const prod = new Product(product);
   res.render("admin/products/update-product", { product: prod });
@@ -46,17 +47,38 @@ async function addNewProduct(req, res, next) {
   res.redirect("/admin/products");
 }
 
-function updateProduct(req, res) {
-  console.log(req.body);
-  res.render("admin/products/update-product");
+async function updateProduct(req, res, next) {
+  const product = new Product({
+    _id: req.params.id,
+    title: req.body.title,
+    price: req.body.price,
+    summary: req.body.summary,
+    description: req.body.description,
+  });
+
+  if (req.file) {
+    product.replaceImage(req.file.filename);
+  }
+
+  try {
+    await product.save();
+  } catch (error) {
+    next(error);
+    return;
+  }
+  res.redirect("/admin/products");
 }
 
 async function deleteProduct(req, res, next) {
+  let product;
   try {
-    await Product.remove(req.params.id);
+    product = await Product.findById(req.params.id);
+    await product.remove();
   } catch (error) {
     next(error);
+    return;
   }
+
   res.redirect("/admin/products");
 }
 

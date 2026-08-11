@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('includes/head.ejs', { title: '404' }) %>
+        <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+    <%- include('includes/header.ejs') %>
+        <main>
+            <h1>Unauthorized access! 401 - Not Authorized</h1>
+            <p>The requested page is not accessible!</p>
+            <% if(locals.isAdmin) { %>
+                <button class="btn-fill" onclick="window.location.href='/admin/products'">&#8592; Back To
+                    Safety</button>
+                <% } else { %>
+                    <button class="btn-fill" onclick="window.location.href='/'">&#8592; Back To Safety</button>
+                    <% } %>
+        </main>
+</body>
+
+</html>

@@ -23,6 +23,22 @@ input:focus {
   border-color: rgb(87, 142, 236);
 }
 
+#image-upload-control {
+  display: flex;
+  align-items: center;
+}
+
+#image-upload-control input {
+  max-width: 15rem;
+}
+
+#image-upload-control img {
+  display: none;
+  width: 4rem;
+  height: 4rem;
+  font-size: 0.7rem;
+}
+
 .btn-fill,
 .btn-trans {
   display: inline;

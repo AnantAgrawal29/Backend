@@ -1,8 +1,13 @@
 <form action="<%= submitUrl %>?_csrf=<%= locals.csrfToken %>" method="post" enctype="multipart/form-data">
     <label for="title">Title</label>
     <input name="title" value="<%= product?.title %>" id="title" type="text" required>
-    <label for="title">Image</label>
-    <input name="image" id="image" type="file" accept=".png,.jpg" required>
+    <div id="image-upload-control">
+        <div>
+            <label for="title">Image</label>
+            <input name="image" id="image" type="file" accept=".png,.jpg" <% if(imageRequired) { %>required<% } %>>
+        </div>
+        <img src="" alt="Image Preview">
+    </div>
     <label for="title">Summary</label>
     <input name="summary" id="summary" value="<%= product?.summary %>" type="text" required>
     <label for="price">Price</label>
