@@ -24,6 +24,8 @@
   height: 11rem;
   transform: rotate(-20deg);
   border-radius: 8px;
+  overflow: hidden;
+  z-index: 1;
 }
 
 #product-tags h1,
@@ -68,4 +70,93 @@ form button {
   border: none;
   background-color: transparent;
   cursor: pointer;
+}
+
+@media (max-width: 75rem) {
+  main {
+    padding: 0;
+  }
+
+  #product-image {
+    width: 60%;
+  }
+
+  #product-tags {
+    width: 40%;
+  }
+}
+
+@media (max-width: 63rem) {
+  #product-display {
+    padding: 2rem;
+  }
+
+  #product-image img {
+    height: 9rem;
+  }
+
+  #product-tags h1 {
+    font-size: 1.3rem;
+  }
+
+  #product-tags p {
+    font-size: 0.7rem;
+  }
+
+  #product-tags a {
+    font-size: 0.8rem;
+  }
+
+  #product-description {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 53.75rem) {
+  main {
+    width: 65%;
+  }
+}
+
+@media (max-width: 46.5rem) {
+  #product-display {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+    text-align: center;
+  }
+
+  #product-image {
+    max-width: 80%;
+    margin: 1rem 0;
+  }
+
+  #product-image img {
+    margin: auto;
+    transform: rotate(-1deg);
+  }
+}
+
+@media (max-width: 32.5rem) {
+  #product-image {
+    max-width: 100%;
+    width: 10rem;
+  }
+  #product-tags h1 {
+    font-size: 0.9rem;
+  }
+
+  #product-tags p {
+    font-size: 0.6rem;
+  }
+
+  #product-tags a {
+    font-size: 0.6rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  #product-description {
+    text-align: center;
+  }
 }

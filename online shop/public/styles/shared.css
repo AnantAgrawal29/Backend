@@ -12,7 +12,7 @@ html {
 
 body {
   padding: 0 0 2rem 0;
-  margin: 0 1rem;
+  margin: 0;
   background-color: rgb(19, 20, 24);
   font-family: "Montserrat", sans-serif;
 }
@@ -205,6 +205,7 @@ main {
   text-align: center;
   padding-top: 2rem;
   cursor: pointer;
+  z-index: 2;
 }
 
 .overlay ul {
