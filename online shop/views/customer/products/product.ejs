@@ -4,6 +4,7 @@
 <head>
     <%- include('../../shared/includes/head.ejs', { title: product.title }) %>
         <link rel="stylesheet" href="/styles/product.css">
+        <script src="/scripts/cart-management.js" defer></script>
 </head>
 
 <body>
@@ -20,10 +21,9 @@
                         </h1>
                         <p id="price-tag">$<%= (product.price).toFixed(2) %>
                         </p>
-                        <form action="/product/<%= product.id %>" method="post">
-                            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
-                            <button><a>Add to Cart</a></button>
-                        </form>
+                        <button class="btn-fill" data-productid="<%= product.id %>"
+                            data-csrf="<%= locals.csrfToken %>">Add
+                            to Cart</button>
                     </div>
                 </div>
                 <div id="product-description">

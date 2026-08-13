@@ -38,17 +38,12 @@ p {
   font-size: 0.9rem;
 }
 
-#product-tags a {
-  display: inline-block;
-  text-decoration: none;
-  color: var(--color-light-blue);
-  background-color: var(--color-btn-normal);
-  padding: 0.5rem 1.3rem;
-  border-radius: 4px;
+#product-tags button {
+  margin: 0;
   font-size: 1rem;
 }
 
-#product-tags a:hover {
+#product-tags button:hover {
   background-color: var(--color-btn-hover);
   box-shadow: 1px 2px 8px var(--color-shadow);
 }
@@ -103,7 +98,7 @@ form button {
     font-size: 0.7rem;
   }
 
-  #product-tags a {
+  #product-tags button {
     font-size: 0.8rem;
   }
 
@@ -136,6 +131,10 @@ form button {
     margin: auto;
     transform: rotate(-1deg);
   }
+
+  #product-tags button {
+    margin: auto;
+  }
 }
 
 @media (max-width: 32.5rem) {
@@ -151,7 +150,7 @@ form button {
     font-size: 0.6rem;
   }
 
-  #product-tags a {
+  #product-tags button {
     font-size: 0.6rem;
     padding: 0.3rem 0.6rem;
   }

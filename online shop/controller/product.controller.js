@@ -13,17 +13,10 @@ async function getProductById(req, res, next) {
   } catch (error) {
     next(error);
   }
-  const prod = new Product(product);
-  res.render("customer/products/product", { product: prod });
-}
-
-async function addProductToCart(req, res) {
-  console.log(req.params.id);
-  res.redirect("/cart");
+  res.render("customer/products/product", { product });
 }
 
 module.exports = {
   getProducts,
   getProductById,
-  addProductToCart,
 };

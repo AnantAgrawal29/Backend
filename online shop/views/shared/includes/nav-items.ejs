@@ -1,7 +1,9 @@
 <ul>
     <% if(!locals.isAdmin) { %>
         <li><a href="/">Shop</a></li>
-        <li><a href="/cart">Cart</a><span>0</span></li>
+        <li><a href="/cart">Cart</a><span class="badge">
+                <%= locals.cart.totalQuantity %>
+            </span></li>
         <% } %>
             <% if(locals.isAuth) { %>
                 <% if(locals.isAdmin) { %>

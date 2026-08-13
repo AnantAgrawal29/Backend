@@ -14,6 +14,7 @@ const authRoutes = require("./routes/auth.routes");
 const productRoutes = require("./routes/products.routes");
 const baseRoutes = require("./routes/base.routes");
 const adminRoutes = require("./routes/admin.routes");
+const cartRoutes = require("./routes/cart.routes");
 
 // Middlewares
 const {
@@ -25,6 +26,7 @@ const {
 const errorMiddleware = require("./middlewares/error-handler");
 const checkAuthStatus = require("./middlewares/check-auth");
 const protectRoutes = require("./middlewares/protect-routes");
+const cartMiddleware = require("./middlewares/cart");
 
 const app = express();
 
@@ -54,6 +56,8 @@ app.use(
   }),
 );
 
+app.use(cartMiddleware);
+
 // cookieParser(secret, options)
 // Create a new cookie parser middleware function using the given secret and options. Secret is a string or array used for signing cookies. This is optional and if not specified, will not parse signed cookies. If a string is provided, this is used as the secret. If an array is provided, an attempt will be made to unsign the cookie with each secret in order.
 app.use(cookieParser(COOKIE_SECRET));
@@ -66,12 +70,9 @@ app.use(checkAuthStatus);
 app.use(baseRoutes);
 app.use(productRoutes);
 app.use(authRoutes);
+app.use("/cart", cartRoutes);
 app.use(protectRoutes);
 app.use("/admin", adminRoutes); // /admin serves as path for all routes inside this file
-
-app.get("/cart", function (req, res) {
-  res.render("customer/cart/cart");
-});
 
 app.get("/orders", function (req, res) {
   res.render("customer/orders");
