@@ -32,10 +32,11 @@ function updateCartItem(req, res) {
     req.body.newQuantity,
   );
   req.session.cart = cart;
+  console.log(cart);
   res.status(201).json({
     message: "Cart updated",
     updatedCartData: {
-      newTotalQuanity: cart.totalQuantity,
+      newTotalQuantity: cart.totalQuantity,
       newTotalPrice: cart.totalPrice,
       itemTotalPrice: updatedItemPrice,
     },

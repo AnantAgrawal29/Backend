@@ -68,7 +68,7 @@ main {
   font-size: 1.4rem;
 }
 
-.buy {
+#total-container .buy {
   margin: 0;
   font-size: 0.9rem;
 }
@@ -94,7 +94,8 @@ main {
     font-size: 1.2rem;
   }
 
-  .buy {
+  #total-container .buy,
+  #total-container p {
     font-size: 0.7rem;
   }
 }

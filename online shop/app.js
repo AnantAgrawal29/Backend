@@ -70,13 +70,16 @@ app.use(checkAuthStatus);
 app.use(baseRoutes);
 app.use(productRoutes);
 app.use(authRoutes);
+
+// We are using ajax api calls for getting and displaying data in cart page
+// We are doing in this way instead of handling in backend so that
+// we don't have to reload the site to change the data on the page
+// instead we change it from static js file through ajax call, check public/scripts folder
+
 app.use("/cart", cartRoutes);
+
 app.use(protectRoutes);
 app.use("/admin", adminRoutes); // /admin serves as path for all routes inside this file
-
-app.get("/orders", function (req, res) {
-  res.render("customer/orders");
-});
 
 app.use(errorMiddleware);
 

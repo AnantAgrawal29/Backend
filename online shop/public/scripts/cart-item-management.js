@@ -32,13 +32,21 @@ cartItems.forEach((cartItemForm) => {
       const responseData = await result.json();
       const { updatedCartData } = responseData;
 
-      const cartItemTotalPrice =
-        cartItemForm.parentElement.querySelector(".total-price");
-      const totalPrice = document.querySelector("#order-total");
+      if (updatedCartData.itemTotalPrice === 0) {
+        cartItemForm.parentElement.remove();
+      } else {
+        const cartItemTotalPrice =
+          cartItemForm.parentElement.querySelector(".total-price");
+        cartItemTotalPrice.textContent =
+          " " + updatedCartData.itemTotalPrice.toFixed(2) + " ";
+      }
 
-      cartItemTotalPrice.textContent =
-        updatedCartData.itemTotalPrice.toFixed(2);
-      totalPrice.textContent = updatedCartData.newTotalPrice.toFixed(2);
+      const totalPrice = document.querySelector("#order-total");
+      const cartItemsBadge = document.querySelector(".nav-items .badge");
+
+      totalPrice.textContent =
+        " " + updatedCartData.newTotalPrice.toFixed(2) + " ";
+      cartItemsBadge.textContent = " " + updatedCartData.newTotalQuantity + " ";
     } catch (err) {
       alert("Something went wrong!");
     }

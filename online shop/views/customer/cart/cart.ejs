@@ -22,7 +22,9 @@
                     </span></h2>
                 <div>
                     <% if(locals.isAuth) { %>
-                        <button class="btn-fill buy">Buy Products</button>
+                        <form action="/orders" method="post">
+                            <button class="btn-fill buy">Buy Products</button>
+                        </form>
                         <% } else { %>
                             <p>Log in to proceed and purchase the items.</p>
                             <% } %>
