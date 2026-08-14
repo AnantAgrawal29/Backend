@@ -4,6 +4,7 @@
 <head>
     <%- include('../../shared/includes/head.ejs', { title: 'Cart' }) %>
         <link rel="stylesheet" href="/styles/cart.css">
+        <script src="/scripts/cart-item-management.js" defer></script>
 </head>
 
 <body>
@@ -11,10 +12,14 @@
         <main>
             <h1>Your Cart</h1>
             <ul id="cart-added">
-                <%- include('../../shared/includes/cart-item.ejs') %>
+                <% for(const cartItem of locals.cart.items ) { %>
+                    <%- include('includes/cart-item.ejs', { item: cartItem }) %>
+                        <% } %>
             </ul>
             <div id="total-container">
-                <h2>Total: $<span id="order-total">119.98</span></h2>
+                <h2>Total: $<span id="order-total">
+                        <%= locals.cart.totalPrice.toFixed(2) %>
+                    </span></h2>
                 <div>
                     <% if(locals.isAuth) { %>
                         <button class="btn-fill buy">Buy Products</button>

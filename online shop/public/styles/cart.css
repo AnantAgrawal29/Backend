@@ -72,3 +72,58 @@ main {
   margin: 0;
   font-size: 0.9rem;
 }
+
+@media (max-width: 59.3rem) {
+  main {
+    padding: 0;
+    width: 60%;
+  }
+}
+
+@media (max-width: 48.75rem) {
+  main h1 {
+    font-size: 1.7rem;
+  }
+
+  .cart-item form button {
+    display: block;
+    margin: 0.5rem auto 0;
+  }
+
+  #total-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .buy {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 37rem) {
+  .cart-item form input {
+    width: 6.5rem;
+  }
+
+  .cart-item h2 {
+    width: 85%;
+  }
+}
+
+@media (max-width: 31rem) {
+  main {
+    width: 70%;
+  }
+  main h1 {
+    text-align: center;
+  }
+
+  #total-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 25rem) {
+  .cart-item form input {
+    width: 5rem;
+  }
+}

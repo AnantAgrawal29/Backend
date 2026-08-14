@@ -1,0 +1,15 @@
+<li class="cart-item">
+    <div class="product-data">
+        <h2>
+            <%= item.product.title %>
+        </h2>
+        <p>$<span class="total-price">
+                <%= item.totalPrice.toFixed(2) %>
+            </span><span class="price">($<%= item.product.price.toFixed(2) %>)</span></p>
+    </div>
+    <form>
+        <input id="number-of-item" name="cart-item" type="number" value="<%= item.quantity %>" required />
+        <button type="submit" data-productid="<%= item.product.id %>"
+            data-csrf="<%= locals.csrfToken %>">Update</button>
+    </form>
+</li>

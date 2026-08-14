@@ -3,7 +3,6 @@ const carNavBadge = document.querySelector(".nav-items .badge");
 
 async function addItemToCart() {
   const productId = addToCartBtn.dataset.productid;
-  console.log(productId);
   const csrfToken = addToCartBtn.dataset.csrf;
   let result;
   try {
