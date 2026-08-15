@@ -1,22 +1,38 @@
 <li class="order">
     <ul>
-        <p class="order-item"><span class="order-total">$239.96</span> - <span class="date">Thu,
-                August 19, 2021</span></p>
+        <p class="order-item"><span class="order-total">$<%= order.productData.totalPrice.toFixed(2) %></span> - <span
+                class="date">
+                <%= order.formattedDate %>
+            </span></p>
         <% if(locals.isAdmin) { %>
-            <p class="user"><i>Manuel lorenz</i></p>
-            <p class="address"><i>Teststreet data</i></p>
+            <p class="user"><a href="mailto:<%= order.userData.email %>">
+                    <%= order.userData.name %>
+                </a></p>
+            <p class="address"><i>
+                    <%= order.userData.address.street %> (<%= order.userData.address.postalCode %>
+                            <%= order.userData.address.city %>)
+                </i></p>
             <% } %>
-                <%- include('order-item.ejs') %>
-                    <% if(locals.isAdmin) { %>
-                        <form action="/orders" method="post">
-                            <select name="orderStatus" id="status">
-                                <option value="pending">Pending</option>
-                                <option value="fulfilled">Fulfilled</option>
-                                <option value="canceled">Cancelled</option>
-                            </select>
-                            <button class="btn-trans">Update</button>
-                        </form>
+                <% for(const item of order.productData.items) { %>
+                    <%- include('order-item.ejs', { item }) %>
                         <% } %>
+                            <% if(locals.isAdmin) { %>
+                                <form>
+                                    <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                                    <input type="hidden" name="orderid" value="<%= order.id %>">
+                                    <select name="orderStatus" id="status">
+                                        <option value="pending" <% if(order.status.toLowerCase()==='pending' ) { %>
+                                            selected<% } %>>Pending</option>
+                                        <option value="fulfilled" <% if(order.status.toLowerCase()==='fulfilled' ) { %>
+                                            selected<% } %>>Fulfilled</option>
+                                        <option value="cancelled" <% if(order.status.toLowerCase()==='cancelled' ) { %>
+                                            selected<% } %>>Cancelled</option>
+                                    </select>
+                                    <button class="btn-trans">Update</button>
+                                </form>
+                                <% } %>
     </ul>
-    <button class="tag">PENDING</button>
+    <button class="tag">
+        <%= order.status %>
+    </button>
 </li>

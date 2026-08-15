@@ -15,6 +15,7 @@ const productRoutes = require("./routes/products.routes");
 const baseRoutes = require("./routes/base.routes");
 const adminRoutes = require("./routes/admin.routes");
 const cartRoutes = require("./routes/cart.routes");
+const orderRoutes = require("./routes/orders.routes");
 
 // Middlewares
 const {
@@ -76,9 +77,13 @@ app.use(authRoutes);
 // we don't have to reload the site to change the data on the page
 // instead we change it from static js file through ajax call, check public/scripts folder
 
+// frontend js file -> ajax request to controller with header and body -> request to model -> request to db -> send data back to model
+// -> send data back to controller -> send data back to js file(using response.json)
+
 app.use("/cart", cartRoutes);
 
 app.use(protectRoutes);
+app.use("/orders", orderRoutes);
 app.use("/admin", adminRoutes); // /admin serves as path for all routes inside this file
 
 app.use(errorMiddleware);

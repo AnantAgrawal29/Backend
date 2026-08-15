@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../shared/includes/head.ejs', { title: 'Orders' }) %>
+        <link rel="stylesheet" href="/styles/orders.css">
+        <script src="/scripts/order-management.js" defer></script>
+</head>
+
+<body>
+    <%- include('../../shared/includes/header.ejs') %>
+        <main>
+            <h1>All your Orders</h1>
+            <ul id="order-list">
+                <% for(const order of orders) { %>
+                    <%- include('../../shared/includes/order.ejs', { order }) %>
+                        <% } %>
+            </ul>
+        </main>
+</body>
+
+</html>

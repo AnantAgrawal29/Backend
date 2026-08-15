@@ -1,7 +1,15 @@
 <li>
-    <span class="order-name">Magic Trackpad</span> -
+    <span class="order-name">
+        <%= item.product.title %>
+    </span> -
     <span class="pricing">
-        $<span class="item-total">239.99</span>
-        ($<span class="item-price">59.99</span> x <span class="item-quantity">4</span>)
+        $<span class="item-total">
+            <%= item.totalPrice.toFixed(2) %>
+        </span>
+        ($<span class="item-price">
+            <%= item.product.price.toFixed(2) %>
+        </span> x <span class="item-quantity">
+            <%= item.quantity %>
+        </span>)
     </span>
 </li>

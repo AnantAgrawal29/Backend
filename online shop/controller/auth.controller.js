@@ -7,7 +7,6 @@ const User = require("../model/user.model");
 const authUtil = require("../util/authentication");
 const { userDetailsAreValid } = require("../util/validation");
 const { getSessionData, flashDataToSession } = require("../util/session-flash");
-const { errorMonitor } = require("events");
 
 function getSignup(req, res) {
   let sessionData = getSessionData(req);

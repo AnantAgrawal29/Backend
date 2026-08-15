@@ -1,5 +1,6 @@
 const { ObjectId } = require("mongodb");
 const Product = require("../model/product.model");
+const Order = require("../model/order.model");
 
 async function getProducts(req, res, next) {
   let products;
@@ -23,8 +24,7 @@ async function getUpdateProduct(req, res, next) {
     next(error);
     return;
   }
-  const prod = new Product(product);
-  res.render("admin/products/update-product", { product: prod });
+  res.render("admin/products/update-product", { product });
 }
 
 async function addNewProduct(req, res, next) {
@@ -82,8 +82,27 @@ async function deleteProduct(req, res, next) {
   res.redirect("/admin/products");
 }
 
-function getOrders(req, res) {
-  res.render("admin/orders");
+async function getOrders(req, res) {
+  const orders = await Order.findAll();
+  res.render("customer/orders/all-orders", { orders });
+}
+
+async function updateOrder(req, res, next) {
+  const orderId = req.params.id;
+  const newStatus = req.body.newStatus;
+
+  try {
+    const order = await Order.findById(orderId);
+    order.status = newStatus;
+    await order.save();
+  } catch (err) {
+    next(err);
+    return;
+  }
+  res.status(201).json({
+    message: "Order Status updated",
+    newStatus,
+  });
 }
 
 module.exports = {
@@ -94,4 +113,5 @@ module.exports = {
   addNewProduct,
   updateProduct,
   deleteProduct,
+  updateOrder,
 };

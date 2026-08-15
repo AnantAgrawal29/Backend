@@ -1,3 +1,4 @@
+const { ObjectId } = require("mongodb");
 const db = require("../data/database");
 const bcrypt = require("bcryptjs");
 
@@ -11,6 +12,15 @@ class User {
       postalCode,
       city,
     };
+  }
+
+  static async getUserById(userId) {
+    const uid = new ObjectId(userId);
+    if (!uid) return;
+    return db
+      .getDB()
+      .collection("users")
+      .findOne({ _id: uid }, { projection: { password: 0 } });
   }
 
   async getUserWithSameEmail() {

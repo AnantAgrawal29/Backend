@@ -29,6 +29,7 @@ async function addItemToCart() {
   const responseData = await result.json();
   const newTotalQuantity = responseData.newTotalItems;
   carNavBadge.textContent = newTotalQuantity;
+  window.location.href = "/cart";
 }
 
 addToCartBtn.addEventListener("click", addItemToCart);

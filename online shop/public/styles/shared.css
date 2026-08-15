@@ -99,6 +99,7 @@ nav ul span,
 
 a {
   text-decoration: none;
+  font: inherit;
 }
 
 main {

@@ -1,6 +1,5 @@
 const Cart = require("../model/cart.model");
 const Product = require("../model/product.model");
-const { updateProduct } = require("./admin.controller");
 
 async function getCartItems(req, res) {
   res.render("customer/cart/cart");
@@ -32,7 +31,6 @@ function updateCartItem(req, res) {
     req.body.newQuantity,
   );
   req.session.cart = cart;
-  console.log(cart);
   res.status(201).json({
     message: "Cart updated",
     updatedCartData: {
