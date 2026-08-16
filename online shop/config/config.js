@@ -5,10 +5,15 @@ const SESSION_SECRET =
 const MONGO_URI = "mongodb://localhost:27017/online-shop";
 const COOKIE_SECRET =
   "d57834cac92d22fabdb13809682fbc4ccd090027e1ae79d6bd0162eea428205a";
+const STRIPE_API_KEY =
+  "sk_test_51U53KG35HJXDfeymGRDUekWQ4JYp3YFBPrkyCZzeSvJ3D2JrvqS4j23wCyzJX6EP3HFmuEAmS07wkY8rcQAgEbZk00MdQajL7Y";
 
+const YOUR_DOMAIN = "http://localhost:3000";
 module.exports = {
   CSRF_SECRET,
   SESSION_SECRET,
   MONGO_URI,
   COOKIE_SECRET,
+  STRIPE_API_KEY,
+  YOUR_DOMAIN,
 };

@@ -4,6 +4,11 @@ main h1 {
   padding-left: 3rem;
 }
 
+main a,
+main a:hover {
+  background-color: transparent;
+}
+
 #order-list {
   list-style: none;
 }

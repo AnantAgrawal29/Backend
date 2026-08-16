@@ -21,13 +21,13 @@
                         <%= locals.cart.totalPrice.toFixed(2) %>
                     </span></h2>
                 <div>
-                    <% if(locals.isAuth) { %>
+                    <% if(locals.isAuth && locals.cart.totalQuantity> 0) { %>
                         <form action="/orders" method="post">
                             <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
                             <button class="btn-fill buy">Buy Products</button>
                         </form>
                         <% } else { %>
-                            <p>Log in to proceed and purchase the items.</p>
+                            <p>Log in and add items to the cart to proceed and purchase the items.</p>
                             <% } %>
                 </div>
             </div>
