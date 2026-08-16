@@ -1,5 +1,6 @@
 const { ObjectId } = require("mongodb");
 const db = require("../data/database");
+const Product = require("./product.model");
 
 class Cart {
   constructor(items = [], totalQuantity = 0, totalPrice = 0) {
@@ -52,6 +53,45 @@ class Cart {
         this.totalPrice -= +item.totalPrice;
         return { updatedItemPrice: 0 };
       }
+    }
+  }
+
+  async updatePrices() {
+    const productIds = this.items.map((item) => item.product.id);
+
+    const products = await Product.findMultiple(productIds);
+
+    const deletetableCartItemProductIds = [];
+
+    for (const cartItem of this.items) {
+      const product = products.find((prod) => prod.id === cartItem.product.id);
+
+      if (!product) {
+        // product was deleted
+        // schedule for removal from cart
+        deletetableCartItemProductIds.push(cartItem.product.id);
+        continue;
+      }
+
+      // product was not deleted
+      // set product data and total price to latest price from database
+      cartItem.product = product;
+      cartItem.totalPrice = cartItem.quantity * cartItem.product.price;
+    }
+
+    if (deletetableCartItemProductIds.length > 0) {
+      this.items = this.items.filter(
+        (item) => deletetableCartItemProductIds.indexOf(item.product.id) < 0,
+      );
+    }
+
+    // recalculate cart totals
+    this.totalQuantity = 0;
+    this.totalPrice = 0;
+
+    for (const item of this.items) {
+      this.totalQuantity += item.quantity;
+      this.totalPrice += item.totalPrice;
     }
   }
 }

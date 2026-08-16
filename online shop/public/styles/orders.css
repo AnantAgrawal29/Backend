@@ -77,3 +77,40 @@ p {
 .user a:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 47rem) {
+  main {
+    padding: 0;
+    width: 65%;
+  }
+}
+
+@media (max-width: 36rem) {
+  main {
+    width: 70%;
+  }
+
+  main h1 {
+    text-align: center;
+    padding: 0;
+  }
+
+  #order-list {
+    padding: 0;
+  }
+
+  .order {
+    flex-direction: column;
+    margin: 1rem auto;
+  }
+  .tag {
+    max-width: 7rem;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 28rem) {
+  main {
+    width: 80%;
+  }
+}

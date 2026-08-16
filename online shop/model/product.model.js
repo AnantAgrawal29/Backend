@@ -90,6 +90,16 @@ class Product {
     this.image = newImage;
     this.updateImageData();
   }
+
+  static async findMultiple(ids) {
+    const productIds = ids.map((id) => new ObjectId(id));
+    const products = await db
+      .getDB()
+      .collection("products")
+      .find({ _id: { $in: productIds } })
+      .toArray();
+    return products.map((prodDoc) => new Product(prodDoc));
+  }
 }
 
 module.exports = Product;

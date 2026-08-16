@@ -28,7 +28,7 @@ function updateCartItem(req, res) {
   const cart = res.locals.cart;
   const { updatedItemPrice } = cart.updateItem(
     req.body.productId,
-    req.body.newQuantity,
+    +req.body.newQuantity,
   );
   req.session.cart = cart;
   res.status(201).json({
